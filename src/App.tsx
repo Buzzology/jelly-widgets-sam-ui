@@ -22,6 +22,8 @@ import ViewNewZealandBusinessNumberValidator from './views/widgets/ViewNewZealan
 import ViewAustralianBsbValidator from './views/widgets/ViewAustralianBsbValidator';
 import ViewIbanValidator from './views/widgets/ViewIbanValidator';
 import ViewWidgetsList from './views/widgets/ViewWidgetsList';
+import { testNumberGroups } from './views/widgets/TestNumberPages';
+import ViewTestNumber from './views/widgets/ViewTestNumber';
 
 function App() {
   return (
@@ -32,6 +34,10 @@ function App() {
             <Route index element={<ViewHome />} />
             <Route path="contact" element={<ViewContact />} />
             <Route path="widgets">
+              {testNumberGroups.map(group => group.pages.map(page => (
+                <Route key={page.widgetId} path={`${page.widgetId}/*`}
+                  element={<ViewTestNumber key={page.widgetId} page={page} group={group} />} />
+              )))}
               <Route path={`${EnumWidgetId.AUSTRALIAN_COMPANY_NUMBER_GENERATOR}/*`} element={<ViewAustralianCompanyNumberGenerator />} />
               <Route path={`${EnumWidgetId.AUSTRALIAN_COMPANY_NUMBER_VALIDATOR}/*`} element={<ViewAustralianCompanyNumberValidator />} />
               <Route path={`${EnumWidgetId.AUSTRALIAN_TAX_FILE_NUMBER_GENERATOR}/*`} element={<ViewAustralianTaxFileNumberGenerator />} />

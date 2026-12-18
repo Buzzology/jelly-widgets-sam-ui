@@ -46,8 +46,10 @@ export default function WidgetValidator({
         <WidgetWrapper>
             <div>
                 <div className="flex items-center border rounded-lg pt-6 px-4 pb-4 border-sky-200 relative">
-                    <div className="relative">
+                    <div className="relative w-full">
                         <input
+                            aria-label={labelText}
+                            autoComplete="off"
                             name="txt-validate"
                             type="text"
                             className="appearance-none bg-transparent border-none w-full text-gray-700 mr-3 pt-2 leading-tight focus:outline-none"
@@ -72,7 +74,7 @@ export default function WidgetValidator({
                     />
                 </div>
 
-                <div className="border rounded p-3 mt-6 border-gray-200 text-left h-32 overflow-y-scroll">
+                <div aria-live="polite" className="border rounded p-3 mt-6 border-gray-200 text-left h-32 overflow-y-auto break-words">
                     {
                         additionalDisplayInfo ? (
                             <div className="text-gray-500 text-sm">

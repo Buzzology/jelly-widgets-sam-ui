@@ -21,6 +21,8 @@ import NewZealandBusinessNumberGenerator from '../../components/widgets/NewZeala
 import NewZealandBusinessNumberValidator from '../../components/widgets/NewZealandBusinessNumberValidator';
 import AustralianBsbValidator from '../../components/widgets/AustralianBsbValidator';
 import IbanValidator from '../../components/widgets/IbanValidator';
+import { testNumberGroups } from './TestNumberPages';
+import { testNumberLink } from './ViewTestNumber';
 
 
 export default function ViewWidgetsList() {
@@ -39,7 +41,25 @@ export default function ViewWidgetsList() {
             />
             <div className="min-h-screen flex justify-center p-6">
                 <div className="max-w-md md:max-w-5xl flex-grow pt-10 pb-10">
-                    <div className="grid gap-y-10 md:gap-y-40  md:gap-x-20 grid-cols-12">
+                    <section className="mb-14">
+                        <h2 className="text-3xl pb-4">New widgets</h2>
+                        <ul className="grid lg:grid-cols-2 lg:gap-x-12">
+                            {testNumberGroups.map(group => (
+                                <li key={group.name} className="flex items-center justify-between gap-3 border-b border-gray-200 py-3">
+                                    <span>{group.name}</span>
+                                    <span className="flex shrink-0 gap-3">
+                                        {group.pages.map(page => (
+                                            <Link key={page.widgetId} className="text-link hover:underline"
+                                                aria-label={page.title} to={testNumberLink(page)}>
+                                                {page.action}
+                                            </Link>
+                                        ))}
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                    <div className="grid gap-y-10 md:gap-y-20 md:gap-x-20 grid-cols-12">
                         <div className="col-span-12 md:col-span-6">
                             <h2 className="text-3xl pb-4">IBAN Validator</h2>
                             Validate International Bank Account Numbers (IBANs) using the ISO 13616 MOD 97 algorithm. Supports 89+ countries

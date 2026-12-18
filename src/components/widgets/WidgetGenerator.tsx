@@ -1,7 +1,7 @@
 import React, { ReactNode, useState } from 'react';
 import { useEffect } from 'react';
 import { EnumWidgetId } from '../../@types/Widget';
-import { WidgetExecuteBatchResponseItem } from '../../@types/WidgetExecuteBatch';
+import { IGenericExecuteBatchRequestItemPayload, WidgetExecuteBatchResponseItem } from '../../@types/WidgetExecuteBatch';
 import PrimaryButton from '../form/PrimaryButton';
 import { useWidgetExecutor } from '../widgetExecutions/Hooks';
 import WidgetWrapper from './WidgetWrapper';
@@ -9,6 +9,8 @@ import WidgetWrapper from './WidgetWrapper';
 interface IWidgetGeneratorProps {
     widgetId: EnumWidgetId;
     labelText: string;
+    children?: ReactNode;
+    payload?: IGenericExecuteBatchRequestItemPayload;
     getGeneratedValue: (batchItem?: WidgetExecuteBatchResponseItem) => string;
     getAdditionalInfoNodes: (batchItem?: WidgetExecuteBatchResponseItem) => ReactNode;
 }
@@ -17,6 +19,8 @@ interface IWidgetGeneratorProps {
 export default function WidgetGenerator({
     widgetId,
     labelText,
+    children,
+    payload,
     getGeneratedValue,
     getAdditionalInfoNodes,
 }: IWidgetGeneratorProps) {
@@ -25,7 +29,7 @@ export default function WidgetGenerator({
     const { Execute, Loading, BatchItems, CurrentBatchId } = useWidgetExecutor();
 
     const generate = async () => {
-        await Execute(widgetId);
+        await Execute(widgetId, payload);
     }
 
     const batchItem = BatchItems?.[0];
@@ -43,6 +47,7 @@ export default function WidgetGenerator({
     return (
         <WidgetWrapper>
             <div>
+                {children}
                 <div>
                     <PrimaryButton
                         label="Generate"
@@ -52,12 +57,14 @@ export default function WidgetGenerator({
                 </div>
 
                 <div className="mt-3 flex items-center border rounded-lg pt-6 px-4 pb-4 border-sky-200">
-                    <div className="relative">
+                    <div className="relative w-full">
                         <input
+                            aria-label={labelText}
+                            readOnly
                             name="txt-generate"
                             type="text"
                             className="appearance-none bg-transparent border-none w-full text-gray-700 mr-3 pt-2 leading-tight focus:outline-none"
-                            value={currentDisplayValue}
+                            value={currentDisplayValue ?? ''}
                             placeholder=""
                         />
                         <label
@@ -69,9 +76,11 @@ export default function WidgetGenerator({
                     </div>
                 </div>
 
-                <div className="border rounded p-3 mt-6 border-gray-200 text-left h-32 overflow-y-scroll">
+                <div aria-live="polite" className="border rounded p-3 mt-6 border-gray-200 text-left h-32 overflow-y-auto break-words">
                     {
-                        additionalDisplayInfo ? (
+                        batchItem?.messages?.length && !currentDisplayValue ? (
+                            <div className="text-red-700 text-sm">{batchItem.messages.map(m => m.message).join(' ')}</div>
+                        ) : additionalDisplayInfo ? (
                             <div className="text-gray-500 text-sm">
                                 {additionalDisplayInfo}
                             </div>

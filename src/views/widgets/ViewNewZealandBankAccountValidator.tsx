@@ -4,6 +4,7 @@ import NewZealandBankAccountValidator from '../../components/widgets/NewZealandB
 import LayoutWidget from '../../layouts/layoutWidget/LayoutWidget';
 import { useDocTitle } from '../../routes/Hooks';
 import { GetIbanValidatorLink } from '../../routes/RouteLinkHelpers';
+import { EnumWidgetId } from '../../@types/Widget';
 
 
 export default function ViewNewZealandBankAccountValidator() {
@@ -21,8 +22,8 @@ export default function ViewNewZealandBankAccountValidator() {
             <div className="grid gap-y-10 md:gap-y-40  md:gap-x-20 grid-cols-12">
                 <div className="col-span-12 md:col-span-7">
                     <h2 className="text-3xl pb-4">New Zealand Bank Account Number Validator</h2>
-                    The New Zealand bank account number is an 18-digit identifier in the format BB-bbbb-AAAAAAA-SSS (bank-branch-account-suffix).
-                    This validator checks the format, verifies the bank and branch against the official register, and runs the appropriate
+                    New Zealand account numbers have four parts (bank, branch, account and suffix).
+                    This validator checks the format, compares the bank and branch with built-in ranges, and runs the appropriate
                     check digit algorithm (A, B, D, E, F, G, or X) for the specific bank.
                 </div>
 
@@ -50,6 +51,7 @@ export default function ViewNewZealandBankAccountValidator() {
                     <h3 className="text-2xl pb-4">Useful links</h3>
                     There are a number of additional resources that may be helpful when using this tool:
                     <ul className="pl-8 pt-4 list-disc">
+                        <li><Link to={`/widgets/${EnumWidgetId.NEW_ZEALAND_BANK_ACCOUNT_GENERATOR}/new-zealand-bank-account-generator`} className="text-link">NZ Bank Account Generator</Link></li>
                         <li><Link to={GetIbanValidatorLink()} className="text-link">IBAN Validator</Link></li>
                         <li>
                             <a
