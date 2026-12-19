@@ -28,6 +28,7 @@ test.each(Object.entries(EnumWidgetId))('%s renders its static sample lists with
     window.history.replaceState(null, '', '/widgets/' + id);
     render(<Provider store={store}><App /></Provider>);
 
+    expect(screen.getByRole('link', { name: 'More Widgets' })).toHaveAttribute('href', '/widgets');
     const page = samples[id];
     const keys = name.endsWith('_GENERATOR') ? ['examples'] : ['invalid', 'valid'];
     const headings = screen.getAllByRole('heading', { level: 3, name: /^Sample / });
@@ -35,7 +36,12 @@ test.each(Object.entries(EnumWidgetId))('%s renders its static sample lists with
     keys.forEach((key, index) => {
         const title = key === 'examples' ? page.label : key + ' ' + page.label;
         expect(headings[index]).toHaveTextContent('Sample ' + title);
-        const items = within(headings[index].closest('section')).getAllByRole('listitem');
+        const section = within(screen.getByRole('region', { name: 'Sample ' + title }));
+        const intro = key === 'examples'
+            ? `Here are three ${page.label}. You can generate more using the tool above.`
+            : `Here are five ${title} for testing.`;
+        expect(section.getByText(intro)).toBeVisible();
+        const items = section.getAllByRole('listitem');
         expect(items).toHaveLength(key === 'examples' ? 3 : 5);
         expect(items.map(item => item.textContent)).toEqual(page[key].map(sample =>
             typeof sample === 'string' ? sample : sample.value + ' (' + sample.note + ')'

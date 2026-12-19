@@ -1,14 +1,9 @@
 import React from 'react';
 
-
-export default function WidgetWrapper({
-    children,
-}: {
-    children: React.ReactNode,
-}) {
+export default function WidgetWrapper({ children }: { children: React.ReactNode }) {
     return (
-        <div className="shadow-2xl rounded-xl p-6 border border-gray-100">
+        <div className="widget-wrapper bg-white rounded-xl p-5 sm:p-6 border border-gray-200 shadow-sm text-left font-normal">
             {children}
         </div>
-    )
+    );
 }

@@ -1,4 +1,6 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import Icon from '../../components/Icon';
 
 interface ILayoutHeadingBlockProps {
     headerSlug: string;
@@ -6,50 +8,28 @@ interface ILayoutHeadingBlockProps {
     headerDescription: string;
     buttonText: string;
     buttonLink: string;
+    additionalAction?: React.ReactNode;
 }
 
 export default function LayoutHeadingBlock({
-    headerSlug,
-    headerTitle,
-    headerDescription,
-    buttonText,
-    buttonLink,
+    headerSlug, headerTitle, headerDescription, buttonLink, buttonText, additionalAction,
 }: ILayoutHeadingBlockProps) {
     return (
-        <div className="flex justify-center bg-sky-600 text-white p-4 pb-10" style={{ position: 'relative' }}>
-            <div id="widget-header-background"></div>
-            <div className="max-w-md md:max-w-5xl flex-grow grid grid-cols-12">
-                <div className="col-span-12 md:col-span-6" style={{ zIndex: 2 }}>
-                    <h1 className="text-sm uppercase leading-normal mt-8 font-light text-sky-200">
-                        {headerSlug}
-                    </h1>
-                    <h1 className="text-4xl leading-normal font-bold">
-                        {headerTitle}
-                    </h1>
-                    <div className="text mb-10 font-extralight text-sky-200">
-                        {headerDescription}
-                    </div>
-                    <div className="text-left">
-                        <a href={buttonLink}>
-                            <button className="
-                                    font-bold
-                                    py-2
-                                    px-4
-                                    rounded-full
-                                    border-white border
-                                    text-white  
-                                    bg-sky-600
-                                    transition
-                                    duration-200
-                                    ease-in-out
-                                    hover:bg-sky-500
-                                ">
-                                {buttonText}
-                            </button>
-                        </a>
-                    </div>
+        <div className="border-b border-gray-200 bg-gray-50 px-4 md:px-6 py-6 md:py-8">
+            <div className="max-w-5xl mx-auto flex flex-wrap gap-5 justify-between items-center font-normal">
+                <div className="max-w-2xl min-w-0">
+                    <p className="text-sm font-medium uppercase tracking-wide text-sky-700">{headerSlug}</p>
+                    <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight mt-2 text-gray-900">{headerTitle}</h1>
+                    <p className="mt-2 leading-relaxed text-gray-600">{headerDescription}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-4">
+                    <Link className="inline-flex items-center gap-1 font-medium text-sm text-sky-700 hover:underline" to={buttonLink}>
+                        <span className="rotate-180"><Icon name="next" size={15} /></span>
+                        {buttonText}
+                    </Link>
+                    {additionalAction}
                 </div>
             </div>
         </div>
-    )
+    );
 }

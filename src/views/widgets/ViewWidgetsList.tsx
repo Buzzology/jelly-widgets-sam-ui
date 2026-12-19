@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { EnumWidgetId } from '../../@types/Widget';
+import { directory, locations } from './widgetCatalogue';
 import AustralianCompanyNumberGenerator from '../../components/widgets/AustralianCompanyNumberGenerator';
 import AustralianCompanyNumberValidator from '../../components/widgets/AustralianCompanyNumberValidator';
 import AustralianTaxFileNumberGenerator from '../../components/widgets/AustralianTaxFileNumberGenerator';
@@ -10,7 +10,6 @@ import NewZealandIRDValidator from '../../components/widgets/NewZealandIRDValida
 import NewZealandIRDV2Generator from '../../components/widgets/NewZealandIRDV2Generator';
 import NewZealandIRDV2Validator from '../../components/widgets/NewZealandIRDV2Validator';
 import LayoutDefault from '../../layouts/LayoutDefault';
-import LayoutHeadingBlock from '../../layouts/layoutWidget/LayoutHeadingBlock';
 import { useDocTitle } from '../../routes/Hooks';
 import { GetAbnGeneratorLink, GetAbnValidatorLink, GetAcnGeneratorLink, GetAcnValidatorLink, GetIrdGeneratorLink, GetIrdValidatorLink, GetIrdV2GeneratorLink, GetIrdV2ValidatorLink, GetMedicareGeneratorLink, GetMedicareValidatorLink, GetTfnGeneratorLink, GetTfnValidatorLink, GetNzBankAccountValidatorLink, GetNzbnGeneratorLink, GetNzbnValidatorLink, GetAuBsbValidatorLink, GetIbanValidatorLink } from '../../routes/RouteLinkHelpers';
 import AustralianMedicareNumberValidator from '../../components/widgets/AustralianMedicareNumberValidator';
@@ -22,72 +21,68 @@ import NewZealandBusinessNumberGenerator from '../../components/widgets/NewZeala
 import NewZealandBusinessNumberValidator from '../../components/widgets/NewZealandBusinessNumberValidator';
 import AustralianBsbValidator from '../../components/widgets/AustralianBsbValidator';
 import IbanValidator from '../../components/widgets/IbanValidator';
-import { testNumberGroups } from './TestNumberPages';
-import { testNumberLink } from './ViewTestNumber';
-
-type DirectoryEntry = {
-    name: string;
-    generate?: string;
-    validate?: string;
-};
-
-const directory: Record<string, DirectoryEntry[]> = {
-    Australia: [
-        { name: 'Business number (ABN)', generate: GetAbnGeneratorLink(), validate: GetAbnValidatorLink() },
-        { name: 'Company number (ACN)', generate: GetAcnGeneratorLink(), validate: GetAcnValidatorLink() },
-        { name: 'Tax file number (TFN)', generate: GetTfnGeneratorLink(), validate: GetTfnValidatorLink() },
-        { name: 'Medicare card', generate: GetMedicareGeneratorLink(), validate: GetMedicareValidatorLink() },
-        { name: 'Bank branch (BSB)', validate: GetAuBsbValidatorLink() },
-    ],
-    'New Zealand': [
-        { name: 'IRD number', generate: GetIrdV2GeneratorLink(), validate: GetIrdV2ValidatorLink() },
-        { name: 'IRD before April 2026', generate: GetIrdGeneratorLink(), validate: GetIrdValidatorLink() },
-        { name: 'Business number (NZBN)', generate: GetNzbnGeneratorLink(), validate: GetNzbnValidatorLink() },
-    ],
-    'Pacific Islands': [],
-    'United Kingdom': [],
-    International: [{ name: 'IBAN', validate: GetIbanValidatorLink() }],
-};
-
-for (const group of testNumberGroups) {
-    const entry: DirectoryEntry = { name: group.name };
-    for (const page of group.pages) {
-        if (page.action === 'Generate') entry.generate = testNumberLink(page);
-        else entry.validate = testNumberLink(page);
-        if (page.widgetId === EnumWidgetId.NEW_ZEALAND_BANK_ACCOUNT_GENERATOR) {
-            entry.validate = GetNzBankAccountValidatorLink();
-        }
-    }
-    directory[group.region].push(entry);
-}
 
 export default function ViewWidgetsList() {
     useDocTitle("Generators and Validators");
+    const [location, setLocation] = useState('');
+    const [action, setAction] = useState('');
+    const filtered = !!(location || action);
+    const groups = Object.entries(directory).map(([region, entries]) => ({
+        region,
+        entries: entries.filter(entry =>
+            (!location || location === region || location === entry.country) &&
+            (action !== 'generate' || entry.generate) && (action !== 'validate' || entry.validate)
+        ),
+    })).filter(group => group.entries.length);
+    const count = groups.flatMap(group => group.entries).reduce((total, entry) =>
+        total + Number(!!entry.generate && action !== 'validate') + Number(!!entry.validate && action !== 'generate'), 0);
 
     return (
         <LayoutDefault
             loading={false}
         >
-            <LayoutHeadingBlock
-                headerSlug="Widgets"
-                headerTitle="Generators and Validators"
-                headerDescription="Create valid test samples and validate your input. Let us know if there's another tool that you'd like us to build!"
-                buttonText="Contact"
-                buttonLink="/contact"
-            />
-            <div className="min-h-screen flex justify-center p-6">
-                <div className="max-w-md md:max-w-5xl flex-grow pt-10 pb-10">
-                    <div className="mb-16 grid gap-y-10 md:grid-cols-2 md:gap-x-10">
-                        {Object.entries(directory).map(([region, entries]) => (
-                            <section key={region} className={region === 'Pacific Islands' ? 'md:row-span-2' : ''}>
-                                <h2 className="text-2xl pb-2">{region}</h2>
-                                <ul>
+            <div className="min-h-screen bg-gray-50 text-gray-800 px-4 md:px-6">
+                <div className="mx-auto max-w-6xl pt-6 sm:pt-9 pb-12">
+                    <div className="mb-6 font-normal">
+                        <p className="text-sm font-medium uppercase tracking-wide text-sky-700">Widgets</p>
+                        <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900">
+                            Generators and Validators
+                        </h1>
+                        <p className="mt-2 leading-relaxed text-gray-600">
+                            Create valid test samples and validate your input. Let us know if there's another tool that you'd like us to build!{' '}
+                            <Link to="/contact" className="text-link hover:underline">Contact</Link>
+                        </p>
+                    </div>
+                    <div className="flex flex-wrap gap-3 items-center font-normal mb-6">
+                        <span className="w-full sm:w-auto mr-auto text-sm text-gray-600" aria-live="polite">
+                            {count} {count === 1 ? 'widget' : 'widgets'}
+                        </span>
+                        <select className="grow sm:grow-0 min-w-0 max-w-full h-10 rounded-lg border border-gray-300 bg-white px-2 text-sm"
+                            aria-label="Country or region" value={location} onChange={e => setLocation(e.target.value)}>
+                            <option value="">All countries and regions</option>
+                            {locations.map(name => <option key={name}>{name}</option>)}
+                        </select>
+                        <select className="grow sm:grow-0 min-w-0 h-10 rounded-lg border border-gray-300 bg-white px-2 text-sm"
+                            aria-label="Widget type" value={action} onChange={e => setAction(e.target.value)}>
+                            <option value="">All widgets</option>
+                            <option value="generate">Generators</option>
+                            <option value="validate">Validators</option>
+                        </select>
+                        {filtered && <button type="button" className="text-sky-700 hover:underline"
+                            onClick={() => { setLocation(''); setAction(''); }}>Clear filters</button>}
+                    </div>
+                    {!groups.length && <p role="status">No matching widgets</p>}
+                    <div className={`grid gap-6 items-start font-normal ${groups.length > 1 ? 'lg:grid-cols-2' : 'max-w-2xl'}`}>
+                        {groups.map(({ region, entries }) => (
+                            <section key={region} className={`min-w-0 ${region === 'Pacific Islands' && !filtered ? 'lg:row-span-2' : ''}`}>
+                                <h2 className="text-lg font-semibold mb-3">{region}</h2>
+                                <ul className="rounded-xl border border-gray-200 bg-white divide-y divide-gray-100 shadow-sm overflow-hidden">
                                     {entries.map(({ name, generate, validate }) => (
-                                        <li key={name} className="flex items-center justify-between gap-3 border-b border-gray-200 py-2.5">
-                                            <span>{name}</span>
-                                            <span className="flex shrink-0 gap-3 text-sm">
-                                                {generate && <Link className="text-link hover:underline" aria-label={`Generate ${region} ${name}`} to={generate}>Generate</Link>}
-                                                {validate && <Link className="text-link hover:underline" aria-label={`Validate ${region} ${name}`} to={validate}>Validate</Link>}
+                                        <li key={name} className="flex items-center justify-between gap-3 px-3 sm:px-4 py-2 text-sm hover:bg-sky-50">
+                                            <span className="font-medium">{name}</span>
+                                            <span className={`shrink-0 gap-3 sm:gap-4 ${action ? 'flex' : 'grid grid-cols-2'}`}>
+                                                {generate && action !== 'validate' && <Link className="py-1.5 font-medium text-sky-700 hover:underline" aria-label={`Generate ${region} ${name}`} to={generate.url}>Generate</Link>}
+                                                {validate && action !== 'generate' && <Link className="col-start-2 py-1.5 font-medium text-sky-700 hover:underline" aria-label={`Validate ${region} ${name}`} to={validate.url}>Validate</Link>}
                                             </span>
                                         </li>
                                     ))}
@@ -95,7 +90,7 @@ export default function ViewWidgetsList() {
                             </section>
                         ))}
                     </div>
-                    <div className="grid gap-y-10 md:gap-y-20 md:gap-x-20 grid-cols-12">
+                    <div className={filtered ? 'hidden' : 'mt-12 grid gap-y-10 md:gap-y-16 md:gap-x-8 lg:gap-x-12 grid-cols-12 border-t border-gray-200 pt-10'}>
                         <div className="col-span-12 md:col-span-6">
                             <h2 className="text-3xl pb-4">IBAN Validator</h2>
                             Validate International Bank Account Numbers (IBANs) using the ISO 13616 MOD 97 algorithm. Supports 89+ countries

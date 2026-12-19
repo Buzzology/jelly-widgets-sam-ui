@@ -1,7 +1,8 @@
 import React from 'react';
+import { useMatch } from 'react-router-dom';
+import { DashboardToggle } from '../../views/dashboard/DashboardContext';
 import LayoutDefault from '../LayoutDefault';
 import LayoutHeadingBlock from './LayoutHeadingBlock';
-import './layoutWidget.css';
 
 type LayoutWigdetProps = {
     children: React.ReactNode,
@@ -22,6 +23,7 @@ const LayoutWidget = ({
     buttonText,
     buttonLink,
 }: LayoutWigdetProps) => {
+    const id = useMatch('/widgets/:id/*')?.params.id;
     return (
         <LayoutDefault loading={loading}>
             <LayoutHeadingBlock
@@ -30,9 +32,10 @@ const LayoutWidget = ({
                 headerDescription={headerDescription}
                 buttonText={buttonText}
                 buttonLink={buttonLink}
+                additionalAction={id && <DashboardToggle id={id} />}
             />
             <div className="min-h-screen flex justify-center">
-                <div className="max-w-md md:max-w-5xl flex-grow pt-10 pb-10">
+                <div className="max-w-md md:max-w-5xl min-w-0 flex-grow pt-8 md:pt-10 pb-12 text-gray-800 font-normal">
                     {children}
                 </div>
             </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { GeneratedDetail } from '../../components/form/CopyButton';
 import { EnumWidgetId as Id } from '../../@types/Widget';
 import type { TestNumberGroup } from './TestNumberPages';
 import { issuerOptions } from './PacificNumberPages';
@@ -125,7 +126,7 @@ export const regionalGroups: TestNumberGroup[] = [
             help: 'The licence number has two letters and six digits. The version is a separate three-digit field. Generated examples start with ZZ.',
             label: 'Driver licence number',
             field: 'licence',
-            details: data => <>Card version <strong className="select-all">{data.version}</strong></>,
+            details: data => <>Card version <GeneratedDetail value={data.version} label="Copy version" /></>,
         }, {
             action: 'Validate',
             widgetId: Id.NEW_ZEALAND_DRIVER_LICENCE_VALIDATOR,
@@ -178,7 +179,7 @@ export const regionalGroups: TestNumberGroup[] = [
             label: 'SSCC',
             field: 'sscc',
             input: { name: 'base', label: 'First 17 digits (optional)' },
-            details: data => <>Barcode label <strong className="select-all">{data.label}</strong></>,
+            details: data => <>Barcode label <GeneratedDetail value={data.label} label="Copy barcode" /></>,
         }, {
             action: 'Validate',
             widgetId: Id.SSCC_VALIDATOR,
@@ -203,7 +204,7 @@ export const regionalGroups: TestNumberGroup[] = [
             help: 'The result includes both the continuous ten digits and the 3–3–4 grouping used on NHS correspondence.',
             label: 'NHS number',
             field: 'nhsNumber',
-            details: data => <>Formatted number <strong className="select-all">{data.formatted}</strong></>,
+            details: data => <>Formatted number <GeneratedDetail value={data.formatted} label="Copy formatted" /></>,
         }, {
             action: 'Validate',
             widgetId: Id.UK_NHS_NUMBER_VALIDATOR,
@@ -234,7 +235,7 @@ export const regionalGroups: TestNumberGroup[] = [
                 ['manchester', 'Manchester'], ['northernIreland', 'Northern Ireland'],
                 ['freephone', 'Freephone'], ['national', 'UK-wide'],
             ] },
-            details: data => <>International format <strong className="select-all">{data.international}</strong></>,
+            details: data => <>International format <GeneratedDetail value={data.international} label="Copy international" /></>,
         }],
     },
     {
@@ -254,6 +255,7 @@ export const regionalGroups: TestNumberGroup[] = [
     },
     {
         region: 'International',
+        country: 'Singapore',
         name: 'Singapore UEN',
         pages: [{
             action: 'Validate',

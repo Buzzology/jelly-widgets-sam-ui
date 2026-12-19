@@ -1,4 +1,5 @@
 import React from 'react';
+import { GeneratedDetail } from '../../components/form/CopyButton';
 import { EnumWidgetId as Id } from '../../@types/Widget';
 import type { TestNumberGroup } from './TestNumberPages';
 
@@ -42,6 +43,7 @@ export const issuerOptions: [string, string][] = [
 
 const phoneGroups = phonePlans.map(({ name, slug, dial, generate, validate }): TestNumberGroup => ({
     region: 'Pacific Islands',
+    country: name,
     name: name + ' phone number',
     pages: [{
         action: 'Generate',
@@ -53,7 +55,7 @@ const phoneGroups = phonePlans.map(({ name, slug, dial, generate, validate }): T
         label: 'National number',
         field: 'number',
         choice: { name: 'type', label: 'Line type', options: [['mobile', 'Mobile'], ['landline', 'Landline']] },
-        details: data => <>International format <strong className="select-all">{data.international}</strong></>,
+        details: data => <>International format <GeneratedDetail value={data.international} label="Copy international" /></>,
     }, {
         action: 'Validate',
         widgetId: validate,
@@ -70,6 +72,7 @@ const phoneGroups = phonePlans.map(({ name, slug, dial, generate, validate }): T
 export const pacificGroups: TestNumberGroup[] = [
     {
         region: 'Pacific Islands',
+        country: 'Fiji',
         name: 'Fiji taxpayer ID (TIN)',
         pages: [{
             action: 'Generate',

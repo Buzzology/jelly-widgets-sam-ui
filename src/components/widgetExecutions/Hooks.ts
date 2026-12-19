@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { rememberWidget } from "../widgets/preferences";
 import { useDispatch, useSelector } from "react-redux";
 import { EnumWidgetId } from "../../@types/Widget";
 import { IGenericExecuteBatchRequestItemPayload } from "../../@types/WidgetExecuteBatch";
@@ -23,6 +24,7 @@ export function useWidgetExecutor() {
         const batchId = uuidv4();
         const itemId = uuidv4();
 
+        rememberWidget(widgetId);
         setLoading(true);
 
         await dispatch(executeBatchAsync({

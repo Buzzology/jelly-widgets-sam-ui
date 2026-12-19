@@ -52,14 +52,19 @@ function expectSingleRequest(id, payload) {
 test('the regional directory links to each widget once without requesting results', () => {
     window.gtag = jest.fn();
     global.fetch = jest.fn();
-    const { container } = render(
+    render(
         <Provider store={store}>
             <MemoryRouter>
                 <ViewWidgetsList />
             </MemoryRouter>
         </Provider>
     );
-    const links = Array.from(container.querySelectorAll('section a[href^="/widgets/"]'));
+    expect(screen.getByRole('heading', { level: 1, name: 'Generators and Validators' })).toBeVisible();
+    expect(screen.getByText(/Create valid test samples and validate your input\. Let us know if there's another tool that you'd like us to build!/)).toBeVisible();
+    expect(screen.getByRole('main')).toHaveTextContent('Contact');
+    expect(screen.getByRole('heading', { name: 'IBAN Validator' })).toBeVisible();
+    expect(screen.getByRole('heading', { name: 'Australian Medicare Number Validator' })).toBeVisible();
+    const links = screen.getAllByRole('link', { name: /^(Generate|Validate) / });
     expect(links.map(link => link.pathname.split('/')[2]).sort()).toEqual(Object.values(EnumWidgetId).sort());
     expect(global.fetch).not.toHaveBeenCalled();
 });
@@ -78,7 +83,7 @@ test.each([
 
 test('Pacific generators send the line type once and render both formats', async () => {
     openWidget('53', { number: '20123', international: '+67620123' });
-    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'landline' } });
+    fireEvent.change(screen.getByRole('combobox', { name: 'Line type' }), { target: { value: 'landline' } });
     fireEvent.click(screen.getByRole('button', { name: 'Generate' }));
     expect(await screen.findByDisplayValue('20123')).toHaveAttribute('readonly');
     expect(screen.getByText('+67620123')).toBeInTheDocument();
@@ -87,7 +92,7 @@ test('Pacific generators send the line type once and render both formats', async
 
 test('choosing an NHI format waits for Generate and displays the server result', async () => {
     openWidget('19', { nhi: 'ZBN77VL', format: 'expanded' });
-    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'expanded' } });
+    fireEvent.change(screen.getByRole('combobox', { name: 'NHI format' }), { target: { value: 'expanded' } });
     expect(global.fetch).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Generate' }));
     expect(await screen.findByDisplayValue('ZBN77VL')).toHaveAttribute('readonly');
@@ -96,7 +101,7 @@ test('choosing an NHI format waits for Generate and displays the server result',
 
 test('the Peppol generator passes both fields to the server and shows a warning', async () => {
     openWidget('23', {}, [{ type: 'WARNING', message: 'Check the NZBN.' }]);
-    fireEvent.change(screen.getByRole('combobox'), { target: { value: '0088' } });
+    fireEvent.change(screen.getByRole('combobox', { name: 'Business number type' }), { target: { value: '0088' } });
     fireEvent.change(screen.getByLabelText('Business number (optional)'), { target: { value: '123' } });
     fireEvent.click(screen.getByRole('button', { name: 'Generate' }));
     expect(await screen.findByText('Check the NZBN.')).toBeInTheDocument();

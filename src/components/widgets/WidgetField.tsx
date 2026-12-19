@@ -1,0 +1,41 @@
+import React from 'react';
+import CopyButton from '../form/CopyButton';
+
+type FieldProps = {
+    id: string;
+    label: string;
+    value: string;
+    loading: boolean;
+    onChange?: (value: string) => void;
+    onRun: () => void;
+};
+
+export default function WidgetField({ id, label, value, loading, onChange, onRun }: FieldProps) {
+    const output = !onChange;
+    const action = output ? 'Generate' : 'Validate';
+
+    return (
+        <div>
+            <label htmlFor={id} className="block mb-1.5 text-sm text-gray-700">{label}</label>
+            <div className="widget-entry flex items-center gap-2">
+                <div className="relative min-w-0 grow">
+                    <input id={id} aria-label={label} autoComplete="off" type="text" readOnly={output}
+                        name={output ? 'txt-generate' : 'txt-validate'}
+                        placeholder={output ? 'Result' : ''}
+                        className={`block w-full rounded-lg border border-gray-300 px-3 h-11 text-base text-gray-900
+                            ${output ? 'bg-gray-50 pr-10' : 'bg-white'}`}
+                        value={value} onChange={event => onChange?.(event.target.value)} />
+                    {output && value && (
+                        <div className="absolute right-1 top-1 flex h-9 items-center">
+                            <CopyButton key={value} value={value} icon />
+                        </div>
+                    )}
+                </div>
+                <button type="button" data-execute onClick={onRun} disabled={loading} aria-busy={loading}
+                    className="inline-flex h-11 min-w-[5.5rem] shrink-0 items-center justify-center rounded-lg bg-sky-700 px-3 sm:px-4 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-60">
+                    {action}
+                </button>
+            </div>
+        </div>
+    );
+}

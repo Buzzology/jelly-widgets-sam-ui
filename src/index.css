@@ -1,6 +1,49 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.site-link {
+    @apply flex items-center gap-2 rounded-lg px-1.5 sm:px-3 py-2 text-sm font-semibold text-white hover:bg-sky-700;
+}
+
+.site-link[aria-current="page"] {
+    @apply bg-sky-700;
+}
+
+.widget-actions:not(:empty) {
+    @apply flex flex-wrap items-center justify-between gap-x-3 mt-3;
+}
+
+.widget-info {
+    @apply mt-3 border-t border-gray-100 pt-3 text-left text-sm break-words;
+}
+
+.widget-info .text-green-500 {
+    @apply text-green-700;
+}
+
+.widget-wrapper {
+    container-type: inline-size;
+}
+
+@container (max-width: 270px) {
+    .widget-entry {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.widget-info[data-empty="true"] {
+    display: none;
+}
+
+.widget-wrapper label {
+    @apply font-medium;
+}
+
+.widget-wrapper input, .widget-wrapper select {
+    @apply font-normal focus:outline-none focus:ring-2 focus:ring-sky-400;
+}
 @layer base {
     a.text-link {
         @apply text-sky-700;

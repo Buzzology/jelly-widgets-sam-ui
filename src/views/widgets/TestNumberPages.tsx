@@ -1,4 +1,6 @@
 import React, { ComponentProps, ReactNode } from 'react';
+import { GeneratedDetail } from '../../components/form/CopyButton';
+import { WidgetSwitch } from '../../components/widgets/WidgetTransfer';
 import { Link } from 'react-router-dom';
 import { EnumWidgetId as Id } from '../../@types/Widget';
 import TestNumberGenerator from '../../components/widgets/TestNumberGenerator';
@@ -19,9 +21,18 @@ export type TestNumberPage = {
 
 export type TestNumberGroup = {
     region: 'Australia' | 'New Zealand' | 'Pacific Islands' | 'United Kingdom' | 'International';
+    country?: string;
     name: string;
     pages: TestNumberPage[];
 };
+
+export function testNumberLink(page: TestNumberPage) {
+    return `/widgets/${page.widgetId}/${page.slug}`;
+}
+
+export function testNumberForm(page: TestNumberPage) {
+    return page.action === 'Generate' ? <TestNumberGenerator {...page} /> : <TestNumberValidator {...page} />;
+}
 
 export const testNumberGroups: TestNumberGroup[] = [
     {
@@ -40,7 +51,12 @@ export const testNumberGroups: TestNumberGroup[] = [
             </>,
             label: 'Australian Business Number (ABN)',
             field: 'abn',
-            details: data => <>Matching ACN <strong className="select-all">{data.acn}</strong></>,
+            details: data => <>
+                Matching ACN <GeneratedDetail value={data.acn} label="Copy ACN" />
+                <div>
+                    <WidgetSwitch id={Id.AUSTRALIAN_COMPANY_NUMBER_GENERATOR} value={data.acn} label="Open ACN validator" />
+                </div>
+            </>,
         }],
     },
     {
@@ -113,7 +129,7 @@ export const testNumberGroups: TestNumberGroup[] = [
                 ['mobile', 'Mobile'], ['02', '02 · NSW and ACT'], ['03', '03 · Victoria and Tasmania'],
                 ['07', '07 · Queensland'], ['08', '08 · SA, WA and NT'],
             ] },
-            details: data => <>International format <strong className="select-all">{data.international}</strong></>,
+            details: data => <>International format <GeneratedDetail value={data.international} label="Copy international" /></>,
         }],
     },
     {
@@ -162,7 +178,7 @@ export const testNumberGroups: TestNumberGroup[] = [
             choice: { name: 'bankId', label: 'Bank', options: [
                 ['01', 'ANZ'], ['02', 'BNZ'], ['03', 'Westpac'], ['12', 'ASB'], ['38', 'Kiwibank'],
             ] },
-            details: data => <>{data.bankName} test account. Padded format <strong className="select-all">{data.paddedAccount}</strong></>,
+            details: data => <>{data.bankName} test account. Padded format <GeneratedDetail value={data.paddedAccount} label="Copy padded" /></>,
         }],
     },
     {
@@ -196,7 +212,7 @@ export const testNumberGroups: TestNumberGroup[] = [
                 ['0151', 'Australia · ABN'], ['0088', 'New Zealand · NZBN'],
             ] },
             input: { name: 'number', label: 'Business number (optional)' },
-            details: data => <>Full participant ID <span className="block font-mono select-all">{data.fullId}</span></>,
+            details: data => <>Full participant ID <GeneratedDetail value={data.fullId} label="Copy full ID" /></>,
         }, {
             action: 'Validate',
             widgetId: Id.PEPPOL_ID_VALIDATOR,
