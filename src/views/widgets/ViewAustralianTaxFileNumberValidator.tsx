@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { EnumWidgetId } from '../../@types/Widget';
 import AustralianTaxFileNumberValidator from '../../components/widgets/AustralianTaxFileNumberValidator';
 import LayoutWidget from '../../layouts/layoutWidget/LayoutWidget';
 import { useDocTitle } from '../../routes/Hooks';
 import { GetTfnGeneratorLink } from '../../routes/RouteLinkHelpers';
+import WidgetSamples from './WidgetSamples';
 
 
 export default function ViewAustralianTaxFileNumberValidator() {
@@ -18,7 +20,7 @@ export default function ViewAustralianTaxFileNumberValidator() {
             buttonText="More Widgets"
             buttonLink="/widgets"
         >
-            <div className="grid gap-y-10 md:gap-y-40  md:gap-x-20 grid-cols-12">
+            <div className="grid grid-cols-12 gap-y-10 md:gap-y-40 md:gap-x-10 lg:gap-x-20 px-5 xl:px-0">
                 <div className="col-span-12 md:col-span-7">
                     <h2 className="text-3xl pb-4">Australian Tax File Number Validator</h2>
                     The Australian Company Number (TFN) is a unique nine digit personal reference used to identify
@@ -36,29 +38,7 @@ export default function ViewAustralianTaxFileNumberValidator() {
                     <AustralianTaxFileNumberValidator />
                 </div>
 
-                <div className="col-span-12  md:col-span-6">
-                    <h3 className="text-2xl pb-4">Sample invalid Australian Tax File Numbers</h3>
-                    Here are five invalid Australian Tax  File Numbers that can be used for testing:
-                    <ul className="pl-8 pt-4 list-disc">
-                        <li>344655339</li>
-                        <li>655339</li>
-                        <li>123452367</li>
-                        <li>4233452367</li>
-                        <li>123456789</li>
-                    </ul>
-                </div>
-
-                <div className="col-span-12  md:col-span-6">
-                    <h3 className="text-2xl pb-4">Sample valid Australian Tax File Numbers</h3>
-                    Here are five valid Australian Tax File Numbers that can be used for testing:
-                    <ul className="pl-8 pt-4 list-disc">
-                        <li>709185331</li>
-                        <li>523018271</li>
-                        <li>425782382</li>
-                        <li>903295886</li>
-                        <li>559141637</li>
-                    </ul>
-                </div>
+                <WidgetSamples widgetId={EnumWidgetId.AUSTRALIAN_TAX_FILE_NUMBER_VALIDATOR} />
 
                 <div className="col-span-12 md:col-span-6">
                     <h3 className="text-2xl pb-4">Useful links</h3>

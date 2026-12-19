@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { EnumWidgetId } from '../../@types/Widget';
 import NewZealandIRDV2Generator from '../../components/widgets/NewZealandIRDV2Generator';
 import LayoutWidget from '../../layouts/layoutWidget/LayoutWidget';
 import { useDocTitle } from '../../routes/Hooks';
 import { GetIrdV2ValidatorLink, GetIrdGeneratorLink } from '../../routes/RouteLinkHelpers';
+import WidgetSamples from './WidgetSamples';
 
 
 export default function ViewNewZealandIRDV2Generator() {
@@ -18,7 +20,7 @@ export default function ViewNewZealandIRDV2Generator() {
             buttonText="More Widgets"
             buttonLink="/widgets"
         >
-            <div className="grid gap-y-10 md:gap-y-40  md:gap-x-20 grid-cols-12">
+            <div className="grid grid-cols-12 gap-y-10 md:gap-y-40 md:gap-x-10 lg:gap-x-20 px-5 xl:px-0">
                 <div className="col-span-12 md:col-span-7">
                     <h2 className="text-3xl pb-4">New Zealand IRD Number Generator (Post April 2026)</h2>
                     The New Zealand Inland Revenue Department (IRD) number is an eight or nine digit identifier used to reference individuals
@@ -61,15 +63,7 @@ export default function ViewNewZealandIRDV2Generator() {
                     <NewZealandIRDV2Generator />
                 </div>
 
-                <div className="col-span-12  md:col-span-6">
-                    <h3 className="text-2xl pb-4">Sample IRD Numbers</h3>
-                    Here are three test New Zealand IRD Numbers, you can generate more using the tool above:
-                    <ul className="pl-8 pt-4 list-disc">
-                        <li>011293593</li>
-                        <li>140634255</li>
-                        <li>056927379</li>
-                    </ul>
-                </div>
+                <WidgetSamples widgetId={EnumWidgetId.NEW_ZEALAND_IRD_V2_GENERATOR} />
 
                 <div className="col-span-12 md:col-span-6">
                     <h3 className="text-2xl pb-4">Useful Links</h3>

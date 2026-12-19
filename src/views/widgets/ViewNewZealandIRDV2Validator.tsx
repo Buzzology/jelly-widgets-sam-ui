@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { EnumWidgetId } from '../../@types/Widget';
 import NewZealandIRDV2Validator from '../../components/widgets/NewZealandIRDV2Validator';
 import LayoutWidget from '../../layouts/layoutWidget/LayoutWidget';
 import { useDocTitle } from '../../routes/Hooks';
 import { GetIrdV2GeneratorLink, GetIrdValidatorLink } from '../../routes/RouteLinkHelpers';
+import WidgetSamples from './WidgetSamples';
 
 
 export default function ViewNewZealandIRDV2Validator() {
@@ -18,7 +20,7 @@ export default function ViewNewZealandIRDV2Validator() {
             buttonText="More Widgets"
             buttonLink="/widgets"
         >
-            <div className="grid gap-y-10 md:gap-y-40  md:gap-x-20 grid-cols-12">
+            <div className="grid grid-cols-12 gap-y-10 md:gap-y-40 md:gap-x-10 lg:gap-x-20 px-5 xl:px-0">
                 <div className="col-span-12 md:col-span-7">
                     <h2 className="text-3xl pb-4">New Zealand IRD Number Validator (Post April 2026)</h2>
                     The New Zealand Inland Revenue Department (IRD) number is an eight or nine digit identifier used to reference individuals
@@ -61,29 +63,7 @@ export default function ViewNewZealandIRDV2Validator() {
                     <NewZealandIRDV2Validator />
                 </div>
 
-                <div className="col-span-12  md:col-span-6">
-                    <h3 className="text-2xl pb-4">Sample invalid New Zealand IRD Numbers</h3>
-                    Here are five invalid IRD Numbers that can be used for testing:
-                    <ul className="pl-8 pt-4 list-disc">
-                        <li>356141332</li>
-                        <li>655339</li>
-                        <li>124141332</li>
-                        <li>4233452367</li>
-                        <li>137141332</li>
-                    </ul>
-                </div>
-
-                <div className="col-span-12  md:col-span-6">
-                    <h3 className="text-2xl pb-4">Sample valid New Zealand IRD Numbers</h3>
-                    Here are five valid New Zealand IRD Numbers that can be used for testing:
-                    <ul className="pl-8 pt-4 list-disc">
-                        <li>092791947</li>
-                        <li>117120082</li>
-                        <li>038542052</li>
-                        <li>092385779</li>
-                        <li>110173148</li>
-                    </ul>
-                </div>
+                <WidgetSamples widgetId={EnumWidgetId.NEW_ZEALAND_IRD_V2_VALIDATOR} />
 
                 <div className="col-span-12 md:col-span-6">
                     <h3 className="text-2xl pb-4">Useful links</h3>

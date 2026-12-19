@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { EnumWidgetId } from '../../@types/Widget';
 import AustralianBusinessNumberValidator from '../../components/widgets/AustralianBusinessNumberValidator';
 import LayoutWidget from '../../layouts/layoutWidget/LayoutWidget';
 import { useDocTitle } from '../../routes/Hooks';
 import { GetAbnGeneratorLink, GetAcnGeneratorLink, GetAcnValidatorLink } from '../../routes/RouteLinkHelpers';
+import WidgetSamples from './WidgetSamples';
 
 
 export default function ViewAustralianBusinessNumberValidator() {
@@ -18,7 +20,7 @@ export default function ViewAustralianBusinessNumberValidator() {
             buttonText="More Widgets"
             buttonLink="/widgets"
         >
-            <div className="grid gap-y-10 md:gap-y-40  md:gap-x-20 grid-cols-12">
+            <div className="grid grid-cols-12 gap-y-10 md:gap-y-40 md:gap-x-10 lg:gap-x-20 px-5 xl:px-0">
                 <div className="col-span-12 md:col-span-7">
                     <h2 className="text-3xl pb-4">Australian Business Number Validator</h2>
                     The Australian Business Number (ABN) is a unique eleven digit identifier issued to each business. They
@@ -35,29 +37,7 @@ export default function ViewAustralianBusinessNumberValidator() {
                     <AustralianBusinessNumberValidator />
                 </div>
 
-                <div className="col-span-12  md:col-span-6">
-                    <h3 className="text-2xl pb-4">Sample invalid Australian Business Numbers</h3>
-                    Here are five invalid Australian Business Numbers that can be used for testing:
-                    <ul className="pl-8 pt-4 list-disc">
-                        <li>34465533916</li>
-                        <li>655339</li>
-                        <li>12345236711</li>
-                        <li>42334523677</li>
-                        <li>12345678911</li>
-                    </ul>
-                </div>
-
-                <div className="col-span-12  md:col-span-6">
-                    <h3 className="text-2xl pb-4">Sample valid Australian Business Numbers</h3>
-                    Here are five valid Australian Business Numbers that can be used for testing:
-                    <ul className="pl-8 pt-4 list-disc">
-                        <li>24627000186</li>
-                        <li>84106286328</li>
-                        <li>66221143411</li>
-                        <li>73669984946</li>
-                        <li>54083211670</li>
-                    </ul>
-                </div>
+                <WidgetSamples widgetId={EnumWidgetId.AUSTRALIAN_BUSINESS_NUMBER_VALIDATOR} />
 
                 <div className="col-span-12 md:col-span-6">
                     <h3 className="text-2xl pb-4">Useful links</h3>

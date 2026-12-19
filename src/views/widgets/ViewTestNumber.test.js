@@ -3,8 +3,10 @@ import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router-dom';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { store } from '../../store/root';
+import { EnumWidgetId } from '../../@types/Widget';
 import { testNumberGroups } from './TestNumberPages';
 import ViewTestNumber from './ViewTestNumber';
+import ViewWidgetsList from './ViewWidgetsList';
 
 const originalFetch = global.fetch;
 const originalTag = window.gtag;
@@ -46,6 +48,42 @@ function expectSingleRequest(id, payload) {
         { itemId: expect.any(String), widgetId: id, payload },
     ]);
 }
+
+test('the regional directory links to each widget once without requesting results', () => {
+    window.gtag = jest.fn();
+    global.fetch = jest.fn();
+    const { container } = render(
+        <Provider store={store}>
+            <MemoryRouter>
+                <ViewWidgetsList />
+            </MemoryRouter>
+        </Provider>
+    );
+    const links = Array.from(container.querySelectorAll('section a[href^="/widgets/"]'));
+    expect(links.map(link => link.pathname.split('/')[2]).sort()).toEqual(Object.values(EnumWidgetId).sort());
+    expect(global.fetch).not.toHaveBeenCalled();
+});
+
+test.each([
+    ['31', 'Stem and practice location (optional)', '486674Y', { base: '486674Y' }, { providerNumber: '486674YB' }],
+    ['38', '12-character base (optional)', '0230994598FD', { base: '0230994598FD' }, { icp: '0230994598FDDF1' }],
+    ['44', 'First 17 digits (optional)', '00012345678901234', { base: '00012345678901234' }, { sscc: '000123456789012343' }],
+])('generator %s keeps the base as text and displays the server value', async (id, label, value, payload, data) => {
+    openWidget(id, data);
+    fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    fireEvent.click(screen.getByRole('button', { name: 'Generate' }));
+    expect(await screen.findByDisplayValue(Object.values(data)[0])).toHaveAttribute('readonly');
+    expectSingleRequest(id, payload);
+});
+
+test('Pacific generators send the line type once and render both formats', async () => {
+    openWidget('53', { number: '20123', international: '+67620123' });
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'landline' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Generate' }));
+    expect(await screen.findByDisplayValue('20123')).toHaveAttribute('readonly');
+    expect(screen.getByText('+67620123')).toBeInTheDocument();
+    expectSingleRequest('53', { type: 'landline' });
+});
 
 test('choosing an NHI format waits for Generate and displays the server result', async () => {
     openWidget('19', { nhi: 'ZBN77VL', format: 'expanded' });

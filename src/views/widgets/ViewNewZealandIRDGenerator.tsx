@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { EnumWidgetId } from '../../@types/Widget';
 import NewZealandIRDGenerator from '../../components/widgets/NewZealandIRDGenerator';
 import LayoutWidget from '../../layouts/layoutWidget/LayoutWidget';
 import { useDocTitle } from '../../routes/Hooks';
 import { GetIrdValidatorLink, GetIrdV2GeneratorLink } from '../../routes/RouteLinkHelpers';
+import WidgetSamples from './WidgetSamples';
 
 
 export default function ViewAustralianTaxFileNumberGenerator() {
@@ -18,7 +20,7 @@ export default function ViewAustralianTaxFileNumberGenerator() {
             buttonText="More Widgets"
             buttonLink="/widgets"
         >
-            <div className="grid gap-y-10 md:gap-y-40  md:gap-x-20 grid-cols-12">
+            <div className="grid grid-cols-12 gap-y-10 md:gap-y-40 md:gap-x-10 lg:gap-x-20 px-5 xl:px-0">
                 <div className="col-span-12">
                     <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-800">
                         <strong>Note:</strong> As of 1 April 2026, the maximum valid IRD number has increased from 150,000,000 to 200,000,000.
@@ -42,15 +44,7 @@ export default function ViewAustralianTaxFileNumberGenerator() {
                     <NewZealandIRDGenerator />
                 </div>
 
-                <div className="col-span-12  md:col-span-6">
-                    <h3 className="text-2xl pb-4">Sample IRD Numbers</h3>
-                    Here are three test New Zealand IRD Numbers, you can generate more using the tool above:
-                    <ul className="pl-8 pt-4 list-disc">
-                        <li>011293593</li>
-                        <li>140634255</li>
-                        <li>056927379</li>
-                    </ul>
-                </div>
+                <WidgetSamples widgetId={EnumWidgetId.NEW_ZEALAND_IRD_GENERATOR} />
 
                 <div className="col-span-12 md:col-span-6">
                     <h3 className="text-2xl pb-4">Useful Links</h3>

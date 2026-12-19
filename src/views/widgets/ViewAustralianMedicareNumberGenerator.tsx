@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { EnumWidgetId } from '../../@types/Widget';
 import AustralianMedicareNumberGenerator from '../../components/widgets/AustralianMedicareNumberGenerator';
 import LayoutWidget from '../../layouts/layoutWidget/LayoutWidget';
 import { useDocTitle } from '../../routes/Hooks';
 import { GetMedicareValidatorLink } from '../../routes/RouteLinkHelpers';
+import WidgetSamples from './WidgetSamples';
 
 export default function ViewAustralianMedicareNumberGenerator() {
     useDocTitle("Australian Medicare Number Generator");
@@ -17,7 +19,7 @@ export default function ViewAustralianMedicareNumberGenerator() {
             buttonText="More Widgets"
             buttonLink="/widgets"
         >
-            <div className="grid gap-y-10 md:gap-y-40  md:gap-x-20 grid-cols-12">
+            <div className="grid grid-cols-12 gap-y-10 md:gap-y-40 md:gap-x-10 lg:gap-x-20 px-5 xl:px-0">
                 <div className="col-span-12 md:col-span-7">
                     <h2 className="text-3xl pb-4">Australian Medicare Number Generator</h2>
                     The Australian Medicare Number is a unique eleven digit identifier issued to each individual. They
@@ -34,15 +36,7 @@ export default function ViewAustralianMedicareNumberGenerator() {
                     <AustralianMedicareNumberGenerator />
                 </div>
 
-                <div className="col-span-12  md:col-span-6">
-                    <h3 className="text-2xl pb-4">Sample Australian Medicare Numbers</h3>
-                    Here are three test Australian Medicare Numbers, you can generate more using the tool above:
-                    <ul className="pl-8 pt-4 list-disc">
-                        <li>21234567012</li>
-                        <li>31363756402</li>
-                        <li>50287034566</li>
-                    </ul>
-                </div>
+                <WidgetSamples widgetId={EnumWidgetId.AUSTRALIAN_MEDICARE_NUMBER_GENERATOR} />
 
                 <div className="col-span-12 md:col-span-6">
                     <h3 className="text-2xl pb-4">Useful Links</h3>

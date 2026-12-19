@@ -1,0 +1,367 @@
+{
+    "1": {
+        "label": "Australian Company Numbers",
+        "examples": ["406655338", "360309968", "296677524"]
+    },
+    "2": {
+        "label": "Australian Company Numbers",
+        "valid": ["311811711", "788849847", "167493610", "940695796", "165339800"],
+        "invalid": ["344655339", "655339", "123452367", "4233452367", "123456789"]
+    },
+    "3": {
+        "label": "Australian Tax File Numbers",
+        "examples": ["378067250", "711838179", "226799598"]
+    },
+    "4": {
+        "label": "Australian Tax File Numbers",
+        "valid": ["709185331", "523018271", "425782382", "903295886", "559141637"],
+        "invalid": ["344655339", "655339", "123452367", "4233452367", "123456789"]
+    },
+    "5": {
+        "label": "New Zealand IRD Numbers",
+        "examples": ["011293593", "140634255", "056927379"]
+    },
+    "6": {
+        "label": "New Zealand IRD Numbers",
+        "valid": ["092791947", "117120082", "038542052", "092385779", "110173148"],
+        "invalid": ["356141332", "655339", "183967592", "4233452367", "137141332"]
+    },
+    "7": {
+        "label": "Australian Business Numbers",
+        "examples": ["78811049217", "69602105448", "59137548193"]
+    },
+    "8": {
+        "label": "Australian Business Numbers",
+        "valid": ["24627000186", "84106286328", "66221143411", "73669984946", "54083211670"],
+        "invalid": ["34465533916", "655339", "12345236711", "42334523677", "12345678911"]
+    },
+    "9": {
+        "label": "Australian Medicare Numbers",
+        "examples": ["21234567012", "31363756412", "50287034566"]
+    },
+    "10": {
+        "label": "Australian Medicare Numbers",
+        "valid": ["62865030821", "51605935853", "59046466235", "56715031652", "59890024954"],
+        "invalid": ["11234567012", "70287034566", "50287034466", "2123456701", "313637564022"]
+    },
+    "11": {
+        "label": "New Zealand IRD Numbers",
+        "examples": ["011293593", "140634255", "161743887"]
+    },
+    "12": {
+        "label": "New Zealand IRD Numbers",
+        "valid": ["092791947", "117120082", "038542052", "183967592", "165811437"],
+        "invalid": ["356141332", "655339", "183967593", "4233452367", "137141332"]
+    },
+    "13": {
+        "label": "New Zealand Bank Account Numbers",
+        "valid": ["01-0902-0068389-00", "08-6523-1954512-001", "03-0001-2882058-00", "12-3000-6922099-00", "38-9000-9168524-00"],
+        "invalid": ["01-0902-0068388-00", "02-9999-1234567-00", "99-0001-1234567-00", "12-3000-1234567", "38-9000-123456789-00"]
+    },
+    "14": {
+        "label": "New Zealand Business Numbers",
+        "examples": ["9429321096492", "9429485881156", "9429361226477"]
+    },
+    "15": {
+        "label": "New Zealand Business Numbers",
+        "valid": ["9429046613134", "9429 0481 3157 5", "9429048339438", "9429765861557", "9429702748927"],
+        "invalid": ["9429046613135", "9429048131579", "942904661313", "94290466131340", "9429 0466 1313 3"]
+    },
+    "16": {
+        "label": "Australian BSBs",
+        "valid": ["062-000", "012-002", "082001", "032-000", "064-000"],
+        "invalid": ["000-000", "999-999", "123-456", "062-00", "062-0000"]
+    },
+    "17": {
+        "label": "IBANs",
+        "valid": [
+            { "value": "GB29 NWBK 6016 1331 9268 19", "note": "United Kingdom" },
+            { "value": "DE89 3704 0044 0532 0130 00", "note": "Germany" },
+            { "value": "FR76 3000 6000 0112 3456 7890 189", "note": "France" },
+            { "value": "NO93 8601 1117 947", "note": "Norway" },
+            { "value": "CH93 0076 2011 6238 5295 7", "note": "Switzerland" }
+        ],
+        "invalid": [
+            { "value": "GB94 BARC 2020 1530 0934 59", "note": "incorrect checksum" },
+            { "value": "US12 3456 7890 1234 5678 90", "note": "unsupported country code" },
+            { "value": "GB00 NWBK 6016 1331 9268 19", "note": "invalid check digits" },
+            { "value": "DE89 3704 0044 0532 0130", "note": "too short" },
+            { "value": "CH93 0076 2011 6238 5295 70", "note": "too long" }
+        ]
+    },
+    "18": {
+        "label": "ABN and ACN Pairs",
+        "examples": [
+            { "value": "41427864220", "note": "ACN 427864220" },
+            { "value": "27650001700", "note": "ACN 650001700" },
+            { "value": "22939522148", "note": "ACN 939522148" }
+        ]
+    },
+    "19": {
+        "label": "NHI Numbers",
+        "examples": ["ZAC5361", "ZBN77VL", "ZZZ00AC"]
+    },
+    "20": {
+        "label": "NHI Numbers",
+        "valid": ["ZAC5361", "ZAA0083", "ZBN77VL", "ZZZ00AC", "ZRA29VA"],
+        "invalid": ["ZAC5362", "ZZZ0044", "ZBN77VK", "ZBN77VZ", "ZIJ0111"]
+    },
+    "21": {
+        "label": "New Zealand Bank Account Numbers",
+        "examples": ["01-0902-8867480-00", "03-0001-2882058-00", "38-9000-9168524-00"]
+    },
+    "22": {
+        "label": "Australian Healthcare Identifiers",
+        "valid": [
+            { "value": "8003603065470560", "note": "IHI" },
+            { "value": "8003612347092852", "note": "HPI-I" },
+            { "value": "8003620965801025", "note": "HPI-O" },
+            "8003608697148989",
+            "8003620035846927"
+        ],
+        "invalid": ["8003603065470561", "8003612347092853", "8003620965801026", "8003630000000004", "800360000000001"]
+    },
+    "23": {
+        "label": "Peppol IDs",
+        "examples": ["0151:51824753556", "0088:9429046613134", "0151:84106286328"]
+    },
+    "24": {
+        "label": "Peppol IDs",
+        "valid": ["0151:51824753556", "0088:9429046613134", "0151:84106286328", "iso6523-actorid-upis::0151:24627000186", "iso6523-actorid-upis::0088:9429048131575"],
+        "invalid": ["0151:51824753555", "0088:9429046613133", "0088:51824753556", "151:84106286328", "0151:9429046613134"]
+    },
+    "25": {
+        "label": "Australian NMIs",
+        "examples": ["79824090269", "42812272081", "47233361901"]
+    },
+    "26": {
+        "label": "Australian NMIs",
+        "valid": ["20019857328", "30756218758", "QAAAVZZZZZ3", "QCDWW000102", "SMVEW000858"],
+        "invalid": ["20019857329", "3075621875", "QAAAVZZZZZ4", "QCDWW00010X", "SMVEW0008581"]
+    },
+    "27": {
+        "label": "Australian Phone Numbers",
+        "examples": ["0491570158", "0270102345", "0770102345"]
+    },
+    "28": {
+        "label": "GTIN-13 Numbers",
+        "examples": ["7808134471795", "1142529439172", "3734673883444"]
+    },
+    "29": {
+        "label": "GTIN-13 Numbers",
+        "valid": ["4006381333931", "0036000291452", "7808134471795", "1142529439172", "3734673883444"],
+        "invalid": ["4006381333932", "0036000291453", "7808134471796", "036000291452", "40063813339310"]
+    },
+    "30": {
+        "label": "NZ Bank and Branch Codes",
+        "valid": ["01-0902", "020001", "03 0001", "12-3000", "38-9000"],
+        "invalid": ["01-9999", "99-0001", "38-0001", "12-300", "0300000"]
+    },
+    "31": {
+        "label": "Medicare Provider Numbers",
+        "examples": ["045030FW", "9119224H", "441323RY"]
+    },
+    "32": {
+        "label": "Medicare Provider Numbers",
+        "valid": ["486674YB", "0926591Y", "045030FW", "9119224H", "441323RY"],
+        "invalid": ["486674YA", "0926591X", "486674SY", "486674IY", "486674Y"]
+    },
+    "33": {
+        "label": "Australian Healthcare Identifiers",
+        "examples": [
+            { "value": "8003603065470560", "note": "IHI" },
+            { "value": "8003612347092852", "note": "HPI-I" },
+            { "value": "8003620965801025", "note": "HPI-O" }
+        ]
+    },
+    "34": {
+        "label": "ABNs with Branch Codes",
+        "examples": ["51213526265001", "30831363753010", "65635835893100"]
+    },
+    "35": {
+        "label": "ABNs with Branch Codes",
+        "valid": ["51824753556/001", "84 106 286 328-002", "51213526265001", "30831363753010", "65635835893100"],
+        "invalid": ["51824753555/001", "51824753556/01", "51824753556-0011", "84106286328-AA1", "51824753556"]
+    },
+    "36": {
+        "label": "HPI Identifiers",
+        "examples": [
+            { "value": "93ZZCB", "note": "Practitioner" },
+            { "value": "FZZ292-D", "note": "Facility" },
+            { "value": "GZZ333-K", "note": "Organisation" }
+        ]
+    },
+    "37": {
+        "label": "HPI Identifiers",
+        "valid": ["18ABCD", "90ZZJF", "99ZZRT", "FB9964-G", "GC8975J"],
+        "invalid": ["17ABCD", "FB9964-H", "GC8975-K", "18ABOI", "FB9964"]
+    },
+    "38": {
+        "label": "NZ Electricity ICPs",
+        "examples": ["4286674330FD78A", "2700879746FD753", "9229098409FDC25"]
+    },
+    "39": {
+        "label": "NZ Electricity ICPs",
+        "valid": ["0230994598FDDF1", "0230994599FD-1B4", "0230994600FD301", "0230994601FDF44", "0230994602FD384"],
+        "invalid": ["0230994598FDDF2", "0230994599FD-1B5", "0230994600FD30", "0230994601FDX44", "230994602FD384"]
+    },
+    "40": {
+        "label": "NZ Driver Licence Numbers",
+        "examples": ["ZZ871866-817", "ZZ170761-784", "ZZ158162-329"]
+    },
+    "41": {
+        "label": "NZ Driver Licence Numbers",
+        "valid": ["ZZ123456", "ZZ001234 007", "ZZ871866-817", "ZZ170761-784", "ZZ158162-329"],
+        "invalid": ["Z123456", "ZZ12345", "ZZ001234-07", "ZZ123456 0001", "ZZ12345X-007"]
+    },
+    "42": {
+        "label": "S10 Parcel Numbers",
+        "examples": ["CP622566981AU", "CP438998692NZ", "CP904406765FJ"]
+    },
+    "43": {
+        "label": "S10 Tracking Numbers",
+        "valid": ["CP473124829NZ", "EE123456785KR", "RR876543216ER", "CP622566981AU", "CP438998692NZ"],
+        "invalid": ["CP473124820NZ", "EE123456786KR", "WA473124829NZ", "CP473124829ZZ", "CP47312482AU"]
+    },
+    "44": {
+        "label": "Serial Shipping Container Codes",
+        "examples": ["010472203938620513", "694875995417957375", "744218233100133488"]
+    },
+    "45": {
+        "label": "Serial Shipping Container Codes",
+        "valid": ["(00) 000123456789012343", "00106141411234567897", "010472203938620513", "694875995417957375", "744218233100133488"],
+        "invalid": ["106141411234567898", "000123456789012342", "(01) 000123456789012343", "10614141123456789", "1061414112345678970"]
+    },
+    "46": {
+        "label": "NHS Numbers",
+        "examples": ["999 076 5065", "999 229 8502", "999 735 5407"]
+    },
+    "47": {
+        "label": "NHS Numbers",
+        "valid": ["999 000 0018", "9990000026", "999 000 0034", "9990000042", "999 000 0093"],
+        "invalid": ["999 000 0017", "999 000 0000", "9990000027", "999 000 003", "99900000421"]
+    },
+    "48": {
+        "label": "UK Phone Numbers",
+        "examples": ["07700900123", "02079460123", "01314960123"]
+    },
+    "49": {
+        "label": "National Insurance Numbers",
+        "valid": ["AB 12 34 56 A", "CE654321B", "OA 10 20 30 C", "XY000123D", "JP 78 90 12 B"],
+        "invalid": ["QQ 12 34 56 A", "GB123456B", "AO123456C", "AB12345D", "AA123456E"]
+    },
+    "50": {
+        "label": "Singapore UENs",
+        "valid": ["12345678A", "199012345X", "T09LL0001B", "S99SS1234C", "202500001A"],
+        "invalid": ["1234567A", "1990123451", "T09LL001B", "T09LL0001", "X99SS1234C"]
+    },
+    "51": {
+        "label": "Fiji Phone Numbers",
+        "examples": [
+            { "value": "7015296", "note": "Mobile" },
+            { "value": "3235968", "note": "Landline" },
+            { "value": "7054937", "note": "Mobile" }
+        ]
+    },
+    "52": {
+        "label": "Fiji Phone Numbers",
+        "valid": ["7012345", "3212345", "+679 7015296", "00679-3235968", "7054937"],
+        "invalid": ["701234", "+679 321234", "+447012345", "1012345", "701234500"]
+    },
+    "53": {
+        "label": "Tonga Phone Numbers",
+        "examples": [
+            { "value": "7774140", "note": "Mobile" },
+            { "value": "20955", "note": "Landline" },
+            { "value": "7771821", "note": "Mobile" }
+        ]
+    },
+    "54": {
+        "label": "Tonga Phone Numbers",
+        "valid": ["7715123", "20123", "+676 7774140", "00676-20955", "7771821"],
+        "invalid": ["771512", "+676 2012", "+447715123", "1715123", "771512300"]
+    },
+    "55": {
+        "label": "Vanuatu Phone Numbers",
+        "examples": [
+            { "value": "5971261", "note": "Mobile" },
+            { "value": "22485", "note": "Landline" },
+            { "value": "5971684", "note": "Mobile" }
+        ]
+    },
+    "56": {
+        "label": "Vanuatu Phone Numbers",
+        "valid": ["5912345", "22123", "+678 5971261", "00678-22485", "5971684"],
+        "invalid": ["591234", "+678 2212", "+445912345", "1912345", "591234500"]
+    },
+    "57": {
+        "label": "Samoa Phone Numbers",
+        "examples": [
+            { "value": "7233558", "note": "Mobile" },
+            { "value": "22842", "note": "Landline" },
+            { "value": "7286921", "note": "Mobile" }
+        ]
+    },
+    "58": {
+        "label": "Samoa Phone Numbers",
+        "valid": ["7212345", "22123", "+685 7233558", "00685-22842", "7286921"],
+        "invalid": ["721234", "+685 2212", "+447212345", "1212345", "721234500"]
+    },
+    "59": {
+        "label": "Papua New Guinea Phone Numbers",
+        "examples": [
+            { "value": "70593869", "note": "Mobile" },
+            { "value": "3139150", "note": "Landline" },
+            { "value": "70277293", "note": "Mobile" }
+        ]
+    },
+    "60": {
+        "label": "Papua New Guinea Phone Numbers",
+        "valid": ["70123456", "3123456", "+675 70593869", "00675-3139150", "70277293"],
+        "invalid": ["7012345", "+675 312345", "+4470123456", "10123456", "7012345600"]
+    },
+    "61": {
+        "label": "Solomon Islands Phone Numbers",
+        "examples": [
+            { "value": "7429091", "note": "Mobile" },
+            { "value": "40820", "note": "Landline" },
+            { "value": "7458974", "note": "Mobile" }
+        ]
+    },
+    "62": {
+        "label": "Solomon Islands Phone Numbers",
+        "valid": ["7421234", "40123", "+677 7429091", "00677-40820", "7458974"],
+        "invalid": ["742123", "+677 4012", "+447421234", "1421234", "742123400"]
+    },
+    "63": {
+        "label": "Cook Islands Phone Numbers",
+        "examples": [
+            { "value": "71191", "note": "Mobile" },
+            { "value": "21585", "note": "Landline" },
+            { "value": "71768", "note": "Mobile" }
+        ]
+    },
+    "64": {
+        "label": "Cook Islands Phone Numbers",
+        "valid": ["71234", "21234", "+682 71191", "00682-21585", "71768"],
+        "invalid": ["7123", "+682 2123", "+4471234", "11234", "7123400"]
+    },
+    "65": {
+        "label": "Fiji TINs",
+        "examples": ["2908597664", "010952695", "506240275"]
+    },
+    "66": {
+        "label": "Fiji TINs",
+        "valid": ["2900123456", "01-123456-7", "50 123456 7", "300012345", "751234567"],
+        "invalid": ["290012345", "0112345678", "270012345", "000012345", "50123456X"]
+    },
+    "67": {
+        "label": "SWIFT / BIC Codes",
+        "examples": ["FTFMAUHF", "QDNYNZFC001", "INEVTOZK"]
+    },
+    "68": {
+        "label": "SWIFT / BIC Codes",
+        "valid": ["FTFMAUHF", "QDNYNZFC001", "INEVTOZK", "ABCDVUXX007", "TESTFJ01"],
+        "invalid": ["ABCDZZXX", "ABCDTOXX01", "ABCDF1XX", "ABCDAUXX0001", "ABC-NZXX"]
+    }
+}

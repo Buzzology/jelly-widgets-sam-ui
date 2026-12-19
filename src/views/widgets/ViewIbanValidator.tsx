@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { EnumWidgetId } from '../../@types/Widget';
 import IbanValidator from '../../components/widgets/IbanValidator';
 import LayoutWidget from '../../layouts/layoutWidget/LayoutWidget';
 import { useDocTitle } from '../../routes/Hooks';
 import { GetAuBsbValidatorLink, GetNzBankAccountValidatorLink } from '../../routes/RouteLinkHelpers';
+import WidgetSamples from './WidgetSamples';
 
 
 export default function ViewIbanValidator() {
@@ -18,13 +20,12 @@ export default function ViewIbanValidator() {
             buttonText="More Widgets"
             buttonLink="/widgets"
         >
-            <div className="grid gap-y-10 md:gap-y-40  md:gap-x-20 grid-cols-12">
+            <div className="grid grid-cols-12 gap-y-10 md:gap-y-40 md:gap-x-10 lg:gap-x-20 px-5 xl:px-0">
                 <div className="col-span-12 md:col-span-7">
                     <h2 className="text-3xl pb-4">IBAN Validator</h2>
                     The International Bank Account Number (IBAN) is an internationally agreed system of identifying bank accounts
                     across national borders. This validator supports 89+ countries, checking the country code, length, and MOD 97
-                    check digits according to ISO 13616. Note that validation confirms the IBAN is mathematically correct — it
-                    does not verify whether the account actually exists.
+                    check digits according to ISO 13616.
                 </div>
 
                 <div className="col-span-12 md:col-span-6">
@@ -37,27 +38,7 @@ export default function ViewIbanValidator() {
                     <IbanValidator />
                 </div>
 
-                <div className="col-span-12  md:col-span-6">
-                    <h3 className="text-2xl pb-4">Sample valid IBANs</h3>
-                    Here are some valid IBANs that can be used for testing:
-                    <ul className="pl-8 pt-4 list-disc">
-                        <li>GB29 NWBK 6016 1331 9268 19 (United Kingdom)</li>
-                        <li>DE89 3704 0044 0532 0130 00 (Germany)</li>
-                        <li>FR76 3000 6000 0112 3456 7890 189 (France)</li>
-                        <li>NO93 8601 1117 947 (Norway)</li>
-                        <li>CH93 0076 2011 6238 5295 7 (Switzerland)</li>
-                    </ul>
-                </div>
-
-                <div className="col-span-12  md:col-span-6">
-                    <h3 className="text-2xl pb-4">Sample invalid IBANs</h3>
-                    Here are some invalid inputs for testing error messages:
-                    <ul className="pl-8 pt-4 list-disc">
-                        <li>GB94 BARC 2020 1530 0934 59 (wrong check digits)</li>
-                        <li>US12 3456 7890 1234 5678 90 (US doesn't use IBAN)</li>
-                        <li>GB00 NWBK 6016 1331 9268 19 (check digits "00" impossible)</li>
-                    </ul>
-                </div>
+                <WidgetSamples widgetId={EnumWidgetId.IBAN_VALIDATOR} />
 
                 <div className="col-span-12 md:col-span-6">
                     <h3 className="text-2xl pb-4">Useful links</h3>
