@@ -126,6 +126,7 @@ export const regionalGroups: TestNumberGroup[] = [
             help: 'The licence number has two letters and six digits. The version is a separate three-digit field. Generated examples start with ZZ.',
             label: 'Driver licence number',
             field: 'licence',
+            input: { name: 'input', label: 'Three-digit version (optional)' },
             details: data => <>Card version <GeneratedDetail value={data.version} label="Copy version" /></>,
         }, {
             action: 'Validate',

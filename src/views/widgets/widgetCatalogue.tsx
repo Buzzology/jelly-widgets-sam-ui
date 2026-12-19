@@ -88,7 +88,7 @@ export const directory: Record<Region, DirectoryEntry[]> = {
 for (const group of testNumberGroups) {
     const existing = directory[group.region].find(row => row.name === group.name);
     const entry: DirectoryEntry = existing ?? { name: group.name, country: group.country };
-    if (group.pages.some(page => [Id.GST_INVOICE_GENERATOR, Id.PEPPOL_ID_GENERATOR, Id.PEPPOL_PARTY_VALIDATOR].includes(page.widgetId))) {
+    if (group.pages.some(page => [Id.GST_INVOICE_GENERATOR, Id.PEPPOL_ID_GENERATOR, Id.PEPPOL_PARTY_VALIDATOR, Id.VIN_GENERATOR].includes(page.widgetId))) {
         entry.shared = true;
     }
     for (const page of group.pages) {
@@ -126,7 +126,7 @@ const regionAliases: Record<string, string> = {
 };
 
 function words(text: string) {
-    return text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    return text.toLowerCase().replace(/\blicen[cs]es?\b/g, 'licence').replace(/\bdriv(?:ing|er(?:['’]?s)?)\b/g, 'driver').split(/[^a-z0-9]+/).filter(Boolean);
 }
 
 export const widgets = Object.entries(directory).flatMap(([region, entries]) =>
@@ -135,7 +135,9 @@ export const widgets = Object.entries(directory).flatMap(([region, entries]) =>
             if (!item) return [];
             const action = item === generate ? 'generate generator' : 'validate validator checker';
             const title = words(item.title);
-            const aliases = item.id === Id.UK_NATIONAL_INSURANCE_VALIDATOR ? 'NINO' : '';
+            const aliases = item.id === Id.UK_NATIONAL_INSURANCE_VALIDATOR ? 'NINO' :
+                [Id.AUSTRALIAN_DRIVER_LICENCE_GENERATOR, Id.AUSTRALIAN_DRIVER_LICENCE_VALIDATOR].includes(item.id)
+                    ? 'NSW VIC QLD WA SA TAS ACT NT DVS' : '';
             const text = [item.title, name, region, regionAliases[region], action, aliases, item.keywords].join(' ');
             // Index both spellings of identifiers such as GTIN-13 and GTIN13.
             const terms = [...words(text), ...words(text.replace(/-/g, ''))];

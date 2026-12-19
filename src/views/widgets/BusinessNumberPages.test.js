@@ -104,3 +104,71 @@ test('an ABA sample preserves all 120 positions, including repeated spaces', asy
     expect(await screen.findByText('Verified line')).toBeInTheDocument();
     expectSingleRequest('76', { value: sample });
 });
+
+test('Australian licence and card stay separate when copied and transferred', async () => {
+    const value = 'QLD | 012345678 | ABC0000123';
+    open('163', { value });
+    change('State or territory', 'QLD');
+    click('Generate');
+    expect(await screen.findByDisplayValue(value)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Copy licence' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Copy card' })).toBeInTheDocument();
+    click('Use in validator');
+    expect(screen.getByLabelText('State or territory')).toHaveValue('QLD');
+    expect(screen.getByLabelText('Licence number')).toHaveValue('012345678');
+    expect(screen.getByLabelText('Card number')).toHaveValue('ABC0000123');
+    expectSingleRequest('163', { option: 'QLD' });
+});
+
+test('an invalid licence missing its card can be fixed before validating', async () => {
+    open('164', { valid: true, summary: 'Accepted by server' });
+    const sample = samples['164'].invalid.find(value => value.split(' | ').length === 2);
+    click('Use ' + sample + ' in validator');
+    expect(screen.getByLabelText('Card number')).toHaveValue('');
+    expect(global.fetch).not.toHaveBeenCalled();
+    change('Card number', '00000123');
+    click('Validate');
+    expect(await screen.findByText('Accepted by server')).toBeVisible();
+    expectSingleRequest('164', { value: sample + ' | 00000123' });
+});
+
+test('the existing NZ generator transfers the version including leading zeros', async () => {
+    open('40', { licence: 'ZZ123456', version: '007' });
+    change('Three-digit version (optional)', '007');
+    click('Generate');
+    expect(await screen.findByDisplayValue('ZZ123456')).toBeInTheDocument();
+    click('Use in validator');
+    expect(screen.getByLabelText('Licence and optional version')).toHaveValue('ZZ123456-007');
+    expectSingleRequest('40', { input: '007' });
+});
+
+test('GB driver details are sent together to the handler', async () => {
+    open('171', { value: 'LEE99052290J99AB' });
+    change('Month encoding', 'offset');
+    change('Surname (optional)', 'Lee');
+    change('Initials (optional)', 'J');
+    change('Date of birth (YYYY-MM-DD, optional)', '2000-02-29');
+    click('Generate');
+    expect(await screen.findByDisplayValue('LEE99052290J99AB')).toBeInTheDocument();
+    expectSingleRequest('171', { option: 'offset', input: 'Lee | J | 2000-02-29' });
+});
+
+test('MRZ preserves both lines from generator to validator', async () => {
+    const value = samples['207'].examples[0];
+    open('207', { value });
+    click('Generate');
+    expect(await screen.findByRole('button', { name: 'Use in validator' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Passport MRZ')).toHaveValue(value);
+    click('Use in validator');
+    expect(screen.getByLabelText('Passport MRZ')).toHaveValue(value);
+    expectSingleRequest('207', { option: 'AUS' });
+});
+
+test('VIN format mode sends the selected rule with an unchanged value', async () => {
+    open('178', { valid: true, summary: 'Format returned by handler' });
+    change('VIN rule', 'shape');
+    change('VIN', 'WVWZZZ1JZXW000001');
+    click('Validate');
+    expect(await screen.findByText('Format returned by handler')).toBeVisible();
+    expectSingleRequest('178', { value: 'WVWZZZ1JZXW000001', option: 'shape' });
+});

@@ -6,6 +6,12 @@ import WidgetField from './WidgetField';
 import { useWidgetExecutor } from '../widgetExecutions/Hooks';
 import WidgetWrapper from './WidgetWrapper';
 
+const fieldChoices: Record<string, string[]> = {
+    'State or territory': ['NSW', 'VIC', 'QLD', 'ACT', 'NT', 'SA', 'TAS', 'WA'],
+    Basis: ['AU net', 'AU gross', 'NZ net', 'NZ gross'],
+    Country: ['AU', 'NZ'],
+};
+
 interface IWidgetValidatorProps {
     widgetId: EnumWidgetId;
     labelText: string;
@@ -53,7 +59,7 @@ export default function WidgetValidator({
     return (
         <WidgetWrapper>
             <div id={formId}>
-                {rules && <label className="block text-sm text-gray-700 mb-3">Check-digit rule
+                {rules && <label className="block text-sm text-gray-700 mb-3">{widgetId === EnumWidgetId.VIN_VALIDATOR ? 'VIN rule' : 'Check-digit rule'}
                     <select className="block mt-1 w-full rounded-lg border border-gray-300 bg-white h-11 px-3 text-base"
                         value={rule} onChange={event => { setRule(event.target.value); setSubmitted(false); }}>
                         {rules.map(([key, text]) => <option key={key} value={key}>{text}</option>)}
@@ -62,12 +68,12 @@ export default function WidgetValidator({
                 {fields ? <>
                     {fields.map((field, i) => (
                         <label key={field} className="block text-sm text-gray-700 mb-3">{field}
-                            {field === 'Basis' || field === 'Country' ? (
+                            {fieldChoices[field] ? (
                                 <select className="block mt-1 w-full rounded-lg border border-gray-300 bg-white h-11 px-3 text-base"
                                     value={values[i] ?? ''} onChange={event => updatePart(i, event.target.value)}>
                                     <option value="">Choose {field.toLowerCase()}</option>
-                                    {(field === 'Basis' ? ['AU net', 'AU gross', 'NZ net', 'NZ gross'] : ['AU', 'NZ'])
-                                        .map(code => <option key={code}>{code}</option>)}
+                                    {values[i] && !fieldChoices[field].includes(values[i]) && <option>{values[i]}</option>}
+                                    {fieldChoices[field].map(code => <option key={code}>{code}</option>)}
                                 </select>
                             ) : (
                                 <input type="text" autoComplete="off" className="block mt-1 w-full rounded-lg border border-gray-300 h-11 px-3 text-base"
@@ -81,7 +87,7 @@ export default function WidgetValidator({
                     </button>
                 </> : (
                     <WidgetField id={formId + '-input'} label={labelText} value={currentInputValue}
-                        record={widgetId === EnumWidgetId.AUSTRALIAN_ABA_RECORD_VALIDATOR || widgetId === EnumWidgetId.NEW_ZEALAND_DOMESTIC_PAYMENT_VALIDATOR}
+                        record={widgetId === EnumWidgetId.PASSPORT_MRZ_VALIDATOR || widgetId === EnumWidgetId.AUSTRALIAN_ABA_RECORD_VALIDATOR || widgetId === EnumWidgetId.NEW_ZEALAND_DOMESTIC_PAYMENT_VALIDATOR}
                         loading={Loading} onChange={value => fill(value, rule)} onRun={validate} />
                 )}
                 <div className="widget-actions">

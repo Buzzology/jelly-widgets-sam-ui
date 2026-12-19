@@ -1,7 +1,11 @@
 import { EnumWidgetId as Id } from '../../@types/Widget';
 import type { TestNumberGroup, TestNumberPage } from './TestNumberPages';
+import { identifierGroups } from './IdentifierPages';
 
-type Group = {
+export type Group = {
+    country?: string;
+    generatorFields?: string[];
+    rules?: [string, string][];
     region: TestNumberGroup['region'];
     name: string;
     slug: string;
@@ -221,7 +225,7 @@ const groups: Group[] = [
     },
 ];
 
-export const businessGroups: TestNumberGroup[] = groups.map(group => {
+export const businessGroups: TestNumberGroup[] = [...groups, ...identifierGroups].map(group => {
     const { name, region, label, help, slug } = group;
     const pages: TestNumberPage[] = [];
     if (group.generate) {
@@ -230,6 +234,7 @@ export const businessGroups: TestNumberGroup[] = groups.map(group => {
             title: name + (group.generate === Id.GST_INVOICE_GENERATOR ? ' calculator' : ' generator'),
             slug: slug + '-generator', description: group.description,
             choice: group.choice && { name: 'option', label: group.choice[0], options: group.choice[1] },
+            fields: group.generatorFields,
             input: group.input ? { name: 'input', label: group.input } : undefined,
             details: data => data.summary,
         });
@@ -237,11 +242,11 @@ export const businessGroups: TestNumberGroup[] = groups.map(group => {
     if (group.validate) {
         pages.push({
             widgetId: group.validate, action: 'Validate', field: 'value', label, help, fields: group.fields,
-            rules: group.validate === Id.AUSTRALIAN_BPAY_CRN_VALIDATOR ? bpay : undefined,
+            rules: group.validate === Id.AUSTRALIAN_BPAY_CRN_VALIDATOR ? bpay : group.rules,
             title: name + (group.format ? ' format checker' : ' validator'),
             slug: slug + '-validator', description: group.description,
             details: data => String(data.summary),
         });
     }
-    return { name, region, pages };
+    return { name, region, country: group.country, pages };
 });

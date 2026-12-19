@@ -43,7 +43,9 @@ test('the directory, search and dashboard cover the same widgets', () => {
         expect(searchWidgets(item.title)).toContain(item);
     }
     expect(searchWidgets('Au Tax file VALID')[0].id).toBe(EnumWidgetId.AUSTRALIAN_TAX_FILE_NUMBER_VALIDATOR);
-    expect(searchWidgets('NZ bank account').map(item => item.id)).toEqual(['21', '13']);
+    expect(searchWidgets('NZ bank account').map(item => item.id)).toEqual(['21', '13', '150', '151']);
+    expect(searchWidgets('drivers license NSW').map(item => item.id)).toEqual(['163', '164']);
+    expect(searchWidgets('UK driving licence').map(item => item.id)).toEqual(['171', '172', '173', '174']);
     expect(searchWidgets('GTIN 13')).toEqual(searchWidgets('gtin13'));
     expect(searchWidgets('Tonga phone').map(item => item.id)).toEqual(['53', '54']);
     expect(searchWidgets('UK NINO')[0].id).toBe(EnumWidgetId.UK_NATIONAL_INSURANCE_VALIDATOR);
