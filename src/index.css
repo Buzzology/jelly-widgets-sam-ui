@@ -41,7 +41,7 @@
     @apply font-medium;
 }
 
-.widget-wrapper input, .widget-wrapper select {
+.widget-wrapper input, .widget-wrapper select, .widget-wrapper textarea {
     @apply font-normal focus:outline-none focus:ring-2 focus:ring-sky-400;
 }
 @layer base {

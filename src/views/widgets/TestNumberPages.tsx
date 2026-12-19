@@ -8,6 +8,7 @@ import TestNumberValidator from '../../components/widgets/TestNumberValidator';
 import { GetAbnValidatorLink, GetAcnValidatorLink, GetNzBankAccountValidatorLink } from '../../routes/RouteLinkHelpers';
 import { regionalGroups } from './RegionalNumberPages';
 import { pacificGroups } from './PacificNumberPages';
+import { businessGroups } from './BusinessNumberPages';
 
 export type TestNumberPage = {
     title: string;
@@ -54,6 +55,7 @@ export const testNumberGroups: TestNumberGroup[] = [
             details: data => <>
                 Matching ACN <GeneratedDetail value={data.acn} label="Copy ACN" />
                 <div>
+                    <WidgetSwitch id={Id.AUSTRALIAN_BUSINESS_NUMBER_GENERATOR} value={data.abn} label="Open ABN validator" />{' '}
                     <WidgetSwitch id={Id.AUSTRALIAN_COMPANY_NUMBER_GENERATOR} value={data.acn} label="Open ACN validator" />
                 </div>
             </>,
@@ -254,3 +256,12 @@ export const testNumberGroups: TestNumberGroup[] = [
     ...regionalGroups,
     ...pacificGroups,
 ];
+
+// Add the missing action to an existing group without changing its original URL.
+for (const group of businessGroups) {
+    const other = testNumberGroups.find(existing => existing.region === group.region &&
+        (existing.name === group.name ||
+            (existing.name === 'Fictional phone number' && group.name.endsWith('phone number'))));
+    if (other) other.pages.push(...group.pages);
+    else testNumberGroups.push(group);
+}

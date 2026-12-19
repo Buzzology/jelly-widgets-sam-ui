@@ -28,6 +28,7 @@ type Region = TestNumberGroup['region'];
 type DirectoryEntry = {
     name: string;
     country?: string;
+    shared?: boolean;
     generate?: ReturnType<typeof widget>;
     validate?: ReturnType<typeof widget>;
 };
@@ -85,7 +86,11 @@ export const directory: Record<Region, DirectoryEntry[]> = {
 };
 
 for (const group of testNumberGroups) {
-    const entry: DirectoryEntry = { name: group.name, country: group.country };
+    const existing = directory[group.region].find(row => row.name === group.name);
+    const entry: DirectoryEntry = existing ?? { name: group.name, country: group.country };
+    if (group.pages.some(page => [Id.GST_INVOICE_GENERATOR, Id.PEPPOL_ID_GENERATOR, Id.PEPPOL_PARTY_VALIDATOR].includes(page.widgetId))) {
+        entry.shared = true;
+    }
     for (const page of group.pages) {
         const item = widget(page.widgetId, page.title, testNumberLink(page), testNumberForm(page), page.label + ' ' + page.description);
         if (page.action === 'Generate') entry.generate = item;
@@ -94,7 +99,12 @@ for (const group of testNumberGroups) {
             entry.validate = widget(Id.NEW_ZEALAND_BANK_ACCOUNT_VALIDATOR, 'NZ bank account validator', GetNzBankAccountValidatorLink(), <NewZealandBankAccountValidator />);
         }
     }
-    directory[group.region].push(entry);
+    if (!existing) directory[group.region].push(entry);
+}
+
+export function matchesRegion(filter: string, region: string, item: Pick<DirectoryEntry, 'country' | 'shared'>) {
+    return !filter || filter === region || filter === item.country ||
+        (item.shared && (filter === 'Australia' || filter === 'New Zealand'));
 }
 
 export const locations = Object.entries(directory).flatMap(([region, entries]) => [
@@ -109,11 +119,6 @@ for (const { generate, validate } of Object.values(directory).flat()) {
     }
 }
 
-widgetPairs.set(Id.AUSTRALIAN_COMPANY_PAIR_GENERATOR, {
-    id: Id.AUSTRALIAN_BUSINESS_NUMBER_VALIDATOR,
-    url: GetAbnValidatorLink(),
-});
-
 const regionAliases: Record<string, string> = {
     Australia: 'AU Australian',
     'New Zealand': 'NZ',
@@ -125,7 +130,7 @@ function words(text: string) {
 }
 
 export const widgets = Object.entries(directory).flatMap(([region, entries]) =>
-    entries.flatMap(({ name, country, generate, validate }) =>
+    entries.flatMap(({ name, country, shared, generate, validate }) =>
         [generate, validate].flatMap(item => {
             if (!item) return [];
             const action = item === generate ? 'generate generator' : 'validate validator checker';
@@ -134,7 +139,7 @@ export const widgets = Object.entries(directory).flatMap(([region, entries]) =>
             const text = [item.title, name, region, regionAliases[region], action, aliases, item.keywords].join(' ');
             // Index both spellings of identifiers such as GTIN-13 and GTIN13.
             const terms = [...words(text), ...words(text.replace(/-/g, ''))];
-            return [{ ...item, region, country, terms, titleWords: title }];
+            return [{ ...item, region, country, shared, terms, titleWords: title }];
         })
     )
 );

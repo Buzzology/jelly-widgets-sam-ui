@@ -57,8 +57,9 @@ async function execute(widgetId, payload) {
 async function validate(name, value, valid, note) {
     const field = name.endsWith('_PHONE_NUMBER') ? 'number' : fields[name];
     const validator = ids[name + '_VALIDATOR'];
-    assert.ok(field && validator, 'Missing validator mapping for ' + name);
-    const { data, messages } = await execute(validator, { [field]: value });
+    const input = Number(validator) >= 69 ? 'value' : field;
+    assert.ok(input && validator, 'Missing validator mapping for ' + name);
+    const { data, messages } = await execute(validator, { [input]: value });
     // Older widgets omit data.valid and report a warning on rejection.
     const warned = messages.some(message => message.type === 'WARNING');
     if (valid) {
@@ -69,8 +70,7 @@ async function validate(name, value, valid, note) {
     }
 }
 
-// AU and UK have generators but no phone validators. Replay their actual
-// generators with a repeatable random sequence, including the area selection.
+// Check the two reserved phone ranges against the original generators as well.
 const areas = {
     AUSTRALIAN_PHONE_NUMBER: ['mobile', '02', '07'],
     UK_PHONE_NUMBER: ['mobile', 'london', 'edinburgh'],
@@ -82,7 +82,9 @@ async function checkGenerator(name, value, note, index) {
         assert.equal(note, 'ACN ' + acn);
         await validate('AUSTRALIAN_BUSINESS_NUMBER', value, true);
         await validate('AUSTRALIAN_COMPANY_NUMBER', acn, true);
+        await validate(name, value + ' | ' + acn, true);
     } else if (areas[name]) {
+        await validate(name, value, true);
         const original = Math.random;
         let i = 0;
         try {
@@ -99,11 +101,24 @@ async function checkGenerator(name, value, note, index) {
 
 async function checkSamples() {
     assert.deepEqual(Object.keys(samples).sort(), Object.values(ids).sort());
-    const totals = { examples: 0, valid: 0, invalid: 0 };
+    const cases = require('../src/components/widgets/generatorCases.json');
+    const { profiles } = require(path.join(backend, 'services/widgets/invalid-cases'));
+    const totals = { examples: 0, valid: 0, invalid: 0, negativeCases: 0 };
     for (const [key, widgetId] of Object.entries(ids)) {
         const name = key.replace(/_(GENERATOR|VALIDATOR)$/, '');
         const page = samples[widgetId];
         const lists = key.endsWith('_GENERATOR') ? ['examples'] : ['valid', 'invalid'];
+        if (key.endsWith('_GENERATOR')) {
+            const profile = profiles.get(widgetId);
+            assert.deepEqual(cases[widgetId], Object.keys(profile.cases), key);
+            for (const testCase of cases[widgetId]) {
+                const { data } = await execute(widgetId, { testCase });
+                assert.equal(data.testCase, testCase);
+                if (data.abn && data.acn) await validate('AUSTRALIAN_COMPANY_PAIR', data.abn + ' | ' + data.acn, false);
+                else await validate(name, data[profile.field], false);
+                totals.negativeCases++;
+            }
+        }
         const seen = new Set();
         for (const list of lists) {
             assert.equal(page[list]?.length, list === 'examples' ? 3 : 5, key + ' ' + list);

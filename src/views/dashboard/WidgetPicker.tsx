@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Icon from '../../components/Icon';
-import { locations, searchWidgets, widgets } from '../widgets/widgetCatalogue';
+import { locations, matchesRegion, searchWidgets, widgets } from '../widgets/widgetCatalogue';
 import { useDashboard } from './DashboardContext';
 import { sectionName } from './layout';
 
@@ -11,7 +11,7 @@ export default function WidgetPicker({ close }: { close: () => void }) {
     const [query, setQuery] = useState('');
     const [region, setRegion] = useState('');
     const results = (query.trim() ? searchWidgets(query) : widgets)
-        .filter(item => !region || item.region === region || item.country === region);
+        .filter(item => matchesRegion(region, item.region, item));
 
     return (
         <section id="widget-picker" aria-label="Add widgets" className="mb-6 rounded-xl border border-gray-200 bg-white"

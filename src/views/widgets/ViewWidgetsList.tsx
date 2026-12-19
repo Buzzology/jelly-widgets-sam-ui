@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { directory, locations } from './widgetCatalogue';
+import { directory, locations, matchesRegion } from './widgetCatalogue';
 import AustralianCompanyNumberGenerator from '../../components/widgets/AustralianCompanyNumberGenerator';
 import AustralianCompanyNumberValidator from '../../components/widgets/AustralianCompanyNumberValidator';
 import AustralianTaxFileNumberGenerator from '../../components/widgets/AustralianTaxFileNumberGenerator';
@@ -30,7 +30,7 @@ export default function ViewWidgetsList() {
     const groups = Object.entries(directory).map(([region, entries]) => ({
         region,
         entries: entries.filter(entry =>
-            (!location || location === region || location === entry.country) &&
+            matchesRegion(location, region, entry) &&
             (action !== 'generate' || entry.generate) && (action !== 'validate' || entry.validate)
         ),
     })).filter(group => group.entries.length);

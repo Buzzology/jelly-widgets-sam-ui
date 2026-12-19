@@ -30,7 +30,7 @@ function SampleList({ widgetId, label, values, status }: {
                     const value = typeof sample === 'string' ? sample : sample.value;
                     return (
                         <li key={value} className="py-2 text-gray-600">
-                            <span className="font-mono text-gray-800">{widgetId ? <SampleValue id={widgetId} value={value} /> : <span className="select-all">{value}</span>}</span>
+                            <span className="font-mono whitespace-pre-wrap break-all text-gray-800">{widgetId ? <SampleValue id={widgetId} value={value} /> : <span className="select-all">{value}</span>}</span>
                             {typeof sample !== 'string' && ` (${sample.note})`}
                         </li>
                     );
