@@ -3,11 +3,12 @@ import { EnumWidgetId } from '../../@types/Widget';
 import samples from './widgetSamples.json';
 import { SampleValue } from '../../components/widgets/WidgetTransfer';
 import Icon from '../../components/Icon';
-
-type Sample = string | { value: string; note: string };
+import CopyButton from '../../components/form/CopyButton';
+import ExportSamples from './ExportSamples';
+import { copyRows, Sample, sampleValue } from './sampleWorkbook';
 
 function SampleList({ widgetId, label, values, status }: {
-    widgetId?: EnumWidgetId;
+    widgetId: EnumWidgetId;
     label: string;
     values: Sample[];
     status?: 'invalid' | 'valid';
@@ -27,15 +28,19 @@ function SampleList({ widgetId, label, values, status }: {
             </p>
             <ul className="divide-y divide-gray-100 border-y border-gray-200 break-words text-sm">
                 {values.map(sample => {
-                    const value = typeof sample === 'string' ? sample : sample.value;
+                    const value = sampleValue(sample);
                     return (
                         <li key={value} className="py-2 text-gray-600">
-                            <span className="font-mono whitespace-pre-wrap break-all text-gray-800">{widgetId ? <SampleValue id={widgetId} value={value} /> : <span className="select-all">{value}</span>}</span>
+                            <span className="font-mono whitespace-pre-wrap break-all text-gray-800">{status ? <SampleValue id={widgetId} value={value} /> : <span className="select-all">{value}</span>}</span>
                             {typeof sample !== 'string' && ` (${sample.note})`}
                         </li>
                     );
                 })}
             </ul>
+            <div className="mt-2 flex min-h-[2.25rem] items-center justify-between gap-x-4 flex-wrap">
+                <CopyButton label="Copy all" value={copyRows(values)} />
+                {status !== 'invalid' && <ExportSamples ids={[widgetId]} name={label} />}
+            </div>
         </section>
     );
 }
@@ -43,7 +48,7 @@ function SampleList({ widgetId, label, values, status }: {
 export default function WidgetSamples({ widgetId }: { widgetId: EnumWidgetId }) {
     const page = samples[widgetId];
     if ('examples' in page) {
-        return <SampleList label={page.label} values={page.examples} />;
+        return <SampleList widgetId={widgetId} label={page.label} values={page.examples} />;
     }
     return (
         <>

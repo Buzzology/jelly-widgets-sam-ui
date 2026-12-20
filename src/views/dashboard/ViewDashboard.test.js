@@ -5,7 +5,8 @@ import App from '../../App';
 import { EnumWidgetId } from '../../@types/Widget';
 import { store } from '../../store/root';
 import { searchWidgets, widgets } from '../widgets/widgetCatalogue';
-import { parseLayout, shareLink, sharedLayout } from './layout';
+import { templates } from './Templates';
+import { mergeLayouts, parseLayout, shareLink, sharedLayout } from './layout';
 import { rememberWidget } from '../../components/widgets/preferences';
 
 const key = 'testerwidgets.dashboard.v1';
@@ -284,6 +285,125 @@ test('the directory combines country and action filters', () => {
     const links = screen.getAllByRole('link', { name: /^(Generate|Validate) / });
     expect(links.map(link => link.pathname.split('/')[2]).sort()).toEqual(['52', '66']);
     click('Clear filters');
+    expect(screen.getByText(`${widgets.length} widgets`)).toBeVisible();
     expect(screen.getAllByRole('link', { name: /^(Generate|Validate) / })).toHaveLength(widgets.length);
+    for (const region of new Set(widgets.map(item => item.region))) {
+        const group = screen.getByRole('region', { name: region });
+        const urls = within(group).getAllByRole('link').map(link => link.pathname);
+        expect(urls.sort()).toEqual(widgets.filter(item => item.region === region).map(item => item.url).sort());
+    }
     expect(global.fetch).not.toHaveBeenCalled();
+});
+
+test('all catalogue actions are categorised and every template is a valid shareable layout', () => {
+    expect(widgets.filter(w => !w.topics.length).map(w => w.title)).toEqual([]);
+    for (const { sections } of templates) {
+        const value = { version: 1, compact: false, sections };
+        expect(parseLayout(value)).toEqual(value);
+    }
+});
+
+test('directory links round trip all three filters and never include unrelated URL parameters', async () => {
+    const { unmount } = open('/widgets?source=extra');
+    change(screen.getByLabelText('Category'), 'Banking & payments');
+    change(screen.getByLabelText('Country or region'), 'New Zealand');
+    change(screen.getByLabelText('Widget type'), 'validate');
+    const url = window.location.pathname + window.location.search;
+    const results = () => screen.getAllByRole('link', { name: /^Validate / }).map(l => l.pathname);
+    const links = results();
+    expect(links).toContain('/widgets/13/new-zealand-bank-account-validator');
+    expect(links).not.toContain('/widgets/20/new-zealand-nhi-validator');
+    expect(screen.queryByRole('link', { name: /^Generate / })).not.toBeInTheDocument();
+    const clipboard = navigator.clipboard;
+    const writeText = jest.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    try {
+        click('Copy link');
+        expect(await screen.findByText('Copied')).toBeVisible();
+        const copied = new URL(writeText.mock.calls[0][0]);
+        expect([...copied.searchParams.keys()]).toEqual(['region', 'category', 'type']);
+    } finally {
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: clipboard });
+    }
+    unmount();
+    open(url);
+    expect(results()).toEqual(links);
+    click('Clear filters');
+    expect(window.location.search).toBe('?source=extra');
+    expect(global.fetch).not.toHaveBeenCalled();
+});
+
+test('a category narrows dashboard search and can be reset', () => {
+    open();
+    change(screen.getByLabelText('Filter widgets'), 'ABN');
+    change(screen.getByLabelText('Category'), 'Healthcare');
+    expect(screen.getByText('No matching widgets')).toBeVisible();
+    change(screen.getByLabelText('Category'), 'Business & tax');
+    click('ABN generator');
+    expect(saved()).toEqual(['7']);
+    expect(global.fetch).not.toHaveBeenCalled();
+});
+
+test('cancel and merge a template without discarding drafts or duplicating existing tools', () => {
+    localStorage.setItem(key, '["8","3"]');
+    open();
+    change(screen.getByLabelText('Australian Business Number'), 'in progress');
+    click('Templates');
+    click('Preview Australian payroll');
+    expect(saved()).toEqual(['8', '3']);
+    click('Cancel');
+    expect(screen.getByDisplayValue('in progress')).toBeVisible();
+    click('Preview Australian payroll');
+    click('Merge into my dashboard');
+    expect(saved().sections.map(s => s.widgets)).toEqual([['8', '3'], ['4','70','71'], ['72','73','75','76']]);
+    expect(screen.getByDisplayValue('in progress')).toBeVisible();
+    expect(localStorage.getItem(key)).not.toContain('in progress');
+    expect(global.fetch).not.toHaveBeenCalled();
+});
+
+test('a shared dashboard merges by section name and preserves compact mode', () => {
+    const current = { version: 1, compact: true, sections: [{ name: 'Payroll', widgets: ['3', '4'] }] };
+    const other = { version: 1, compact: false, sections: [
+        { name: 'payroll', widgets: ['3', '70'] }, { name: 'Other', widgets: ['4'] }, { name: 'NZ', widgets: ['19'] },
+    ] };
+    const expected = { ...current, sections: [{ name: 'Payroll', widgets: ['3','4','70'] }, { name: 'NZ', widgets: ['19'] }] };
+    expect(mergeLayouts(current, other)).toEqual(expected);
+    expect(mergeLayouts(expected, other)).toEqual(expected);
+    localStorage.setItem(key, JSON.stringify(current));
+    const link = new URL(shareLink(other));
+    open(link.pathname + link.hash);
+    click('Merge into my dashboard');
+    expect(saved()).toEqual(expected);
+    expect(window.location.hash).toBe('');
+    expect(global.fetch).not.toHaveBeenCalled();
+});
+
+test('section collapse keeps drafts mounted and saves only local visibility', () => {
+    localStorage.setItem(key, JSON.stringify({ version: 1, compact: false, sections: [{ name: 'Company', widgets: ['8'] }] }));
+    const { unmount } = open();
+    change(screen.getByLabelText('Australian Business Number'), 'draft');
+    click('Company');
+    expect(screen.queryByRole('article')).not.toBeInTheDocument();
+    expect(saved().sections[0].collapsed).toBe(true);
+    expect(decodeURIComponent(shareLink(saved()))).not.toContain('collapsed');
+    click('Company');
+    expect(screen.getByDisplayValue('draft')).toBeVisible();
+    click('Company');
+    unmount();
+    open();
+    expect(screen.getByRole('button', { name: 'Company' })).toHaveAttribute('aria-expanded', 'false');
+    click('Company');
+    expect(screen.getByLabelText('Australian Business Number')).toHaveValue('');
+});
+
+test('a transfer opens a collapsed destination on the same dashboard', () => {
+    localStorage.setItem(key, JSON.stringify({ version: 1, compact: false, sections: [
+        { name: 'First', widgets: ['7'] }, { name: 'Second', widgets: ['8'], collapsed: true },
+    ] }));
+    open();
+    expect(titles()).toEqual(['ABN generator']);
+    click('Open validator');
+    expect(titles()).toEqual(['ABN generator', 'ABN validator']);
+    expect(screen.getByRole('button', { name: 'Second' })).toHaveAttribute('aria-expanded', 'true');
+    expect(window.location.pathname).toBe('/dashboard');
 });

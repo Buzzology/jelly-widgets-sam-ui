@@ -21,7 +21,8 @@ export function WidgetTransferProvider({ children, pairs }: { children: React.Re
     // On the dashboard both forms may already be mounted. Keep the value out of URLs and history.
     function show(id: Id, value?: string, url?: string, option?: string) {
         setRequest({ id, value, option });
-        if (url && !document.getElementById('widget-form-' + id)) navigate(url);
+        const target = document.getElementById('widget-form-' + id);
+        if (url && (!target || target.closest('[data-inactive]'))) navigate(url);
     }
 
     return (
@@ -29,6 +30,10 @@ export function WidgetTransferProvider({ children, pairs }: { children: React.Re
             {children}
         </WidgetTransfer.Provider>
     );
+}
+
+export function useRequestedWidget() {
+    return useContext(WidgetTransfer)?.request?.id;
 }
 
 export function useWidgetTarget(id: Id, fill?: (value: string, option?: string) => void) {

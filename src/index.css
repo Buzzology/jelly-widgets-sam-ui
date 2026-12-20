@@ -10,6 +10,24 @@
     @apply bg-sky-700;
 }
 
+.widget-directory > li + li {
+    @apply border-t border-gray-100;
+}
+
+@screen lg {
+    .widget-directory > li:nth-child(2) {
+        border-top: 0;
+    }
+
+    .widget-directory > li:nth-child(odd):not(:only-child) {
+        @apply border-r border-r-gray-200;
+    }
+}
+
+.widget-directory a {
+    @apply flex h-11 items-center rounded-md px-2 text-sky-700 hover:underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-600;
+}
+
 .widget-actions:not(:empty) {
     @apply flex flex-wrap items-center justify-between gap-x-3 mt-3;
 }

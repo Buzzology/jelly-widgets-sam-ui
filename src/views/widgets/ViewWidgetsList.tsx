@@ -1,5 +1,8 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import CopyButton from '../../components/form/CopyButton';
+import ExportSamples from './ExportSamples';
+import { categories } from './categories';
 import { directory, locations, matchesRegion } from './widgetCatalogue';
 import AustralianCompanyNumberGenerator from '../../components/widgets/AustralianCompanyNumberGenerator';
 import AustralianCompanyNumberValidator from '../../components/widgets/AustralianCompanyNumberValidator';
@@ -24,18 +27,39 @@ import IbanValidator from '../../components/widgets/IbanValidator';
 
 export default function ViewWidgetsList() {
     useDocTitle("Generators and Validators");
-    const [location, setLocation] = useState('');
-    const [action, setAction] = useState('');
-    const filtered = !!(location || action);
+    const [params, setParams] = useSearchParams();
+    const param = (key: string, values: string[]) => {
+        const selected = params.get(key) ?? '';
+        return values.includes(selected) ? selected : '';
+    };
+    const location = param('region', locations);
+    const category = param('category', categories);
+    const action = param('type', ['generate', 'validate']);
+    const filtered = !!(location || category || action);
+    const filters = { region: location, category, type: action };
+    const share = new URL('/widgets', window.location.origin);
+    for (const [key, value] of Object.entries(filters)) {
+        if (value) share.searchParams.set(key, value);
+    }
+    function update(changes: Partial<typeof filters>) {
+        const next = new URLSearchParams(params);
+        for (const [key, value] of Object.entries({ ...filters, ...changes })) {
+            if (value) next.set(key, value);
+            else next.delete(key);
+        }
+        setParams(next, { replace: true });
+    }
     const groups = Object.entries(directory).map(([region, entries]) => ({
         region,
         entries: entries.filter(entry =>
-            matchesRegion(location, region, entry) &&
+            matchesRegion(location, region, entry) && (!category || entry.topics?.includes(category)) &&
             (action !== 'generate' || entry.generate) && (action !== 'validate' || entry.validate)
         ),
     })).filter(group => group.entries.length);
-    const count = groups.flatMap(group => group.entries).reduce((total, entry) =>
-        total + Number(!!entry.generate && action !== 'validate') + Number(!!entry.validate && action !== 'generate'), 0);
+    const ids = groups.flatMap(group => group.entries.flatMap(({ generate, validate }) => [
+        ...(generate && action !== 'validate' ? [generate.id] : []),
+        ...(validate && action !== 'generate' ? [validate.id] : []),
+    ]));
 
     return (
         <LayoutDefault
@@ -53,36 +77,53 @@ export default function ViewWidgetsList() {
                             <Link to="/contact" className="text-link hover:underline">Contact</Link>
                         </p>
                     </div>
-                    <div className="flex flex-wrap gap-3 items-center font-normal mb-6">
-                        <span className="w-full sm:w-auto mr-auto text-sm text-gray-600" aria-live="polite">
-                            {count} {count === 1 ? 'widget' : 'widgets'}
-                        </span>
-                        <select className="grow sm:grow-0 min-w-0 max-w-full h-10 rounded-lg border border-gray-300 bg-white px-2 text-sm"
-                            aria-label="Country or region" value={location} onChange={e => setLocation(e.target.value)}>
-                            <option value="">All countries and regions</option>
-                            {locations.map(name => <option key={name}>{name}</option>)}
-                        </select>
-                        <select className="grow sm:grow-0 min-w-0 h-10 rounded-lg border border-gray-300 bg-white px-2 text-sm"
-                            aria-label="Widget type" value={action} onChange={e => setAction(e.target.value)}>
-                            <option value="">All widgets</option>
-                            <option value="generate">Generators</option>
-                            <option value="validate">Validators</option>
-                        </select>
-                        {filtered && <button type="button" className="text-sky-700 hover:underline"
-                            onClick={() => { setLocation(''); setAction(''); }}>Clear filters</button>}
+                    <div className="mb-5 font-normal">
+                        <div className="grid gap-2 sm:grid-cols-3 lg:flex lg:items-center">
+                            <select className="min-w-0 h-10 rounded-lg border border-gray-300 bg-white px-2 text-sm"
+                                aria-label="Country or region" value={location} onChange={e => update({ region: e.target.value })}>
+                                <option value="">All countries and regions</option>
+                                {locations.map(name => <option key={name}>{name}</option>)}
+                            </select>
+                            <select className="min-w-0 h-10 rounded-lg border border-gray-300 bg-white px-2 text-sm"
+                                aria-label="Category" value={category} onChange={e => update({ category: e.target.value })}>
+                                <option value="">All categories</option>
+                                {categories.map(name => <option key={name}>{name}</option>)}
+                            </select>
+                            <select className="min-w-0 h-10 rounded-lg border border-gray-300 bg-white px-2 text-sm"
+                                aria-label="Widget type" value={action} onChange={e => update({ type: e.target.value })}>
+                                <option value="">All widgets</option>
+                                <option value="generate">Generators</option>
+                                <option value="validate">Validators</option>
+                            </select>
+                            <div className="sm:col-span-full lg:ml-auto flex items-center flex-wrap gap-x-4 gap-y-1 text-sm">
+                                <span className="mr-auto text-gray-600" aria-live="polite">
+                                    {ids.length} {ids.length === 1 ? 'widget' : 'widgets'}
+                                </span>
+                                {filtered && <>
+                                    <button type="button" className="text-sky-700 hover:underline"
+                                        onClick={() => update({ region: '', category: '', type: '' })}>Clear filters</button>
+                                    <CopyButton key={share.href} value={share.href} label="Copy link" />
+                                </>}
+                                {!!ids.length && <ExportSamples ids={ids} name={[location, category, action].filter(Boolean).join('-') || 'testerwidgets'} />}
+                            </div>
+                        </div>
                     </div>
                     {!groups.length && <p role="status">No matching widgets</p>}
-                    <div className={`grid gap-6 items-start font-normal ${groups.length > 1 ? 'lg:grid-cols-2' : 'max-w-2xl'}`}>
+                    <div className="space-y-8 font-normal">
                         {groups.map(({ region, entries }) => (
-                            <section key={region} className={`min-w-0 ${region === 'Pacific Islands' && !filtered ? 'lg:row-span-2' : ''}`}>
-                                <h2 className="text-lg font-semibold mb-3">{region}</h2>
-                                <ul className="rounded-xl border border-gray-200 bg-white divide-y divide-gray-100 shadow-sm overflow-hidden">
+                            <section key={region} aria-label={region}>
+                                <h2 className="mb-3 text-lg font-semibold">{region}</h2>
+                                <ul className={`widget-directory grid overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm ${entries.length > 1 ? 'lg:grid-cols-2' : 'max-w-xl'}`}>
                                     {entries.map(({ name, generate, validate }) => (
-                                        <li key={name} className="flex items-center justify-between gap-3 px-3 sm:px-4 py-2 text-sm hover:bg-sky-50">
-                                            <span className="font-medium">{name}</span>
-                                            <span className={`shrink-0 gap-3 sm:gap-4 ${action ? 'flex' : 'grid grid-cols-2'}`}>
-                                                {generate && action !== 'validate' && <Link className="py-1.5 font-medium text-sky-700 hover:underline" aria-label={`Generate ${region} ${name}`} to={generate.url}>Generate</Link>}
-                                                {validate && action !== 'generate' && <Link className="col-start-2 py-1.5 font-medium text-sky-700 hover:underline" aria-label={`Validate ${region} ${name}`} to={validate.url}>Validate</Link>}
+                                        <li key={name} className="flex min-w-0 items-center justify-between gap-3 pl-3 pr-1 sm:pl-4 sm:pr-2 text-sm font-medium hover:bg-sky-50 focus-within:bg-sky-50">
+                                            <span className="min-w-0 break-words py-2">{name}</span>
+                                            <span className="flex shrink-0 items-center">
+                                                {generate && action !== 'validate' && (
+                                                    <Link aria-label={`Generate ${name} (${region})`} to={generate.url}>Generate</Link>
+                                                )}
+                                                {validate && action !== 'generate' && (
+                                                    <Link aria-label={`Validate ${name} (${region})`} to={validate.url}>Validate</Link>
+                                                )}
                                             </span>
                                         </li>
                                     ))}

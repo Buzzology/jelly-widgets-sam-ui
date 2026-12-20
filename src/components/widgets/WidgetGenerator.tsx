@@ -1,6 +1,7 @@
 import React, { ReactNode, useState } from 'react';
 import generatorCases from './generatorCases.json';
 import CopyButton, { GeneratedDetail } from '../form/CopyButton';
+import { recordType } from './RecordPositions';
 import WidgetField from './WidgetField';
 import { useWidgetTarget, WidgetSwitch } from './WidgetTransfer';
 import { EnumWidgetId } from '../../@types/Widget';
@@ -65,7 +66,7 @@ export default function WidgetGenerator({
             <div id={formId}>
                 {children}
                 <WidgetField id={formId + '-output'} label={labelText} value={currentDisplayValue}
-                    record={widgetId === EnumWidgetId.PASSPORT_MRZ_GENERATOR || widgetId === EnumWidgetId.AUSTRALIAN_ABA_RECORD_GENERATOR || widgetId === EnumWidgetId.NEW_ZEALAND_DOMESTIC_PAYMENT_GENERATOR}
+                    record={recordType(widgetId)}
                     loading={Loading} onRun={() => Execute(widgetId, testCase ? { ...payload, testCase } : payload)} />
                 {identifier && <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-700">
                     <span><GeneratedDetail value={identifier} label={widgetId === EnumWidgetId.AUSTRALIAN_DRIVER_LICENCE_GENERATOR ? 'Copy licence' : 'Copy number'} /></span>

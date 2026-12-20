@@ -29,6 +29,7 @@ test.each(Object.entries(EnumWidgetId))('%s renders its static sample lists with
     render(<Provider store={store}><App /></Provider>);
 
     expect(screen.getByRole('link', { name: 'More Widgets' })).toHaveAttribute('href', '/widgets');
+    expect(screen.getByRole('button', { name: 'Export to Excel' })).toBeVisible();
     const page = samples[id];
     const keys = name.endsWith('_GENERATOR') ? ['examples'] : ['invalid', 'valid'];
     const headings = screen.getAllByRole('heading', { level: 3, name: /^Sample / });
@@ -41,6 +42,7 @@ test.each(Object.entries(EnumWidgetId))('%s renders its static sample lists with
             ? `Here are three ${page.label}. You can generate more using the tool above.`
             : `Here are five ${title} for testing.`;
         expect(section.getByText(intro)).toBeVisible();
+        expect(section.getByRole('button', { name: 'Copy all' })).toBeVisible();
         const items = section.getAllByRole('listitem');
         expect(items).toHaveLength(key === 'examples' ? 3 : 5);
         expect(items.map(item => item.textContent)).toEqual(page[key].map(sample =>

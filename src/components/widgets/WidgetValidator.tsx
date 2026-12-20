@@ -2,6 +2,7 @@ import React, { ReactNode, useCallback, useState } from 'react';
 import { useWidgetTarget, WidgetSwitch } from './WidgetTransfer';
 import { EnumWidgetId } from '../../@types/Widget';
 import { IGenericExecuteBatchRequestItemPayload, WidgetExecuteBatchResponseItem } from '../../@types/WidgetExecuteBatch';
+import { recordType } from './RecordPositions';
 import WidgetField from './WidgetField';
 import { useWidgetExecutor } from '../widgetExecutions/Hooks';
 import WidgetWrapper from './WidgetWrapper';
@@ -87,7 +88,7 @@ export default function WidgetValidator({
                     </button>
                 </> : (
                     <WidgetField id={formId + '-input'} label={labelText} value={currentInputValue}
-                        record={widgetId === EnumWidgetId.PASSPORT_MRZ_VALIDATOR || widgetId === EnumWidgetId.AUSTRALIAN_ABA_RECORD_VALIDATOR || widgetId === EnumWidgetId.NEW_ZEALAND_DOMESTIC_PAYMENT_VALIDATOR}
+                        record={recordType(widgetId)}
                         loading={Loading} onChange={value => fill(value, rule)} onRun={validate} />
                 )}
                 <div className="widget-actions">

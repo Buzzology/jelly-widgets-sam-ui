@@ -19,7 +19,7 @@ export function SectionEditor({ index, close }: { index?: number; close: () => v
         if (sections.some((section, i) => i !== target && sectionName(section).toLowerCase() === title.toLowerCase())) {
             return setError('That section name is already in use.');
         }
-        sections[target] = { name: title, widgets: sections[target]?.widgets ?? [] };
+        sections[target] = { ...sections[target], name: title, widgets: sections[target]?.widgets ?? [] };
         save({ ...layout, sections });
         close();
     }
@@ -43,6 +43,14 @@ export default function SectionHeading({ section, index, preview, highlighted }:
     const [editing, setEditing] = useState(false);
     const name = sectionName(section);
 
+    function toggle() {
+        const sections = layout.sections.slice();
+        sections[index] = { ...section };
+        if (section.collapsed) delete sections[index].collapsed;
+        else sections[index].collapsed = true;
+        save({ ...layout, sections });
+    }
+
     function move(to: number) {
         const sections = layout.sections.slice();
         sections.splice(to, 0, ...sections.splice(index, 1));
@@ -51,10 +59,18 @@ export default function SectionHeading({ section, index, preview, highlighted }:
 
     return (
         <div data-drop-section={`section-${index}`}
-            className={`col-span-full mt-2 rounded-lg ${highlighted ? 'ring-2 ring-sky-500 bg-sky-50' : ''}`}>
+            className={`col-span-full mt-2 first:mt-0 rounded-lg ${highlighted ? 'ring-2 ring-sky-500 bg-sky-50' : ''}`}>
             {editing && !preview ? <SectionEditor index={index} close={() => setEditing(false)} /> : (
                 <div className="flex items-center gap-3">
-                    <h2 className="break-words min-w-0 text-lg font-semibold">{name}</h2>
+                    <h2 className="min-w-0 text-lg font-semibold tracking-tight text-gray-900">
+                        {preview ? name : (
+                            <button type="button" className="flex max-w-full items-center gap-2 py-1 text-left hover:text-sky-700"
+                                aria-expanded={!section.collapsed} onClick={toggle}>
+                                <span className={section.collapsed ? 'text-sky-700' : 'text-sky-700 rotate-90'}><Icon name="next" size={16} /></span>
+                                <span className="min-w-0 break-words">{name}</span>
+                            </button>
+                        )}
+                    </h2>
                     <span className="text-sm text-gray-500">{section.widgets.length}</span>
                     <div className="grow border-t border-gray-200" />
                     {!preview && (
@@ -82,7 +98,7 @@ export default function SectionHeading({ section, index, preview, highlighted }:
                     )}
                 </div>
             )}
-            {!section.widgets.length && !preview && (
+            {!section.widgets.length && !preview && !section.collapsed && (
                 <p className="mt-2 rounded-lg border border-dashed border-gray-300 p-4 text-center text-sm text-gray-500">
                     Drop widgets here
                 </p>

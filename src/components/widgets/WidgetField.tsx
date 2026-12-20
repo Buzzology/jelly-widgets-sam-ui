@@ -1,10 +1,11 @@
 import React from 'react';
+import RecordPositions, { recordType } from './RecordPositions';
 import CopyButton from '../form/CopyButton';
 
 type FieldProps = {
     id: string;
     label: string;
-    record?: boolean;
+    record?: ReturnType<typeof recordType>;
     value: string;
     loading: boolean;
     onChange?: (value: string) => void;
@@ -40,6 +41,7 @@ export default function WidgetField({ id, label, value, loading, onChange, onRun
                         </div>
                     )}
                 </div>
+                {record && value && <RecordPositions format={record} value={value} />}
                 <button type="button" data-execute onClick={onRun} disabled={loading} aria-busy={loading}
                     className="inline-flex h-11 min-w-[5.5rem] shrink-0 items-center justify-center rounded-lg bg-sky-700 px-3 sm:px-4 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-60">
                     {action}

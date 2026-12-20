@@ -11,27 +11,36 @@ type CardProps = {
     section: number;
     preview: boolean;
     highlight: string;
+    collapsed?: boolean;
+    inactive?: boolean;
     handle: React.HTMLAttributes<HTMLDivElement>;
 };
 
-export default function DashboardCard({ item, section, preview, handle, highlight }: CardProps) {
+export default function DashboardCard({ item, section, preview, handle, highlight, collapsed, inactive }: CardProps) {
     const { items, layout, move, save, toggle } = useDashboard();
     const index = items.indexOf(item);
+    const generates = item.action === 'generate';
     const draggable = !preview && (items.length > 1 || layout.sections.length > 1);
 
     return (
-        <article data-widget-id={item.id} aria-label={item.title}
+        <article hidden={collapsed || inactive} data-inactive={inactive || undefined} data-widget-id={item.id} aria-label={item.title}
             className={`dashboard-card min-w-0 rounded-xl border border-gray-200 bg-white shadow-sm ${highlight}`}>
-            <div className="flex items-center gap-1 border-b border-gray-100 px-2 py-1.5">
+            <div className="dashboard-card-header">
                 {draggable && (
                     <div {...handle} aria-hidden="true" title="Drag to rearrange"
                         className="touch-none shrink-0 cursor-grab active:cursor-grabbing select-none py-2 px-1 text-gray-400 hover:text-sky-700">
                         <Icon name="drag" size={21} />
                     </div>
                 )}
-                <h3 className={`min-w-0 grow font-semibold leading-snug break-words ${draggable ? '' : 'pl-3 py-2'}`}>
-                    <Link to={item.url} className="hover:text-sky-700 hover:underline">{item.title}</Link>
-                </h3>
+                <span className={generates ? 'dashboard-symbol' : 'dashboard-symbol dashboard-validate'}>
+                    <Icon name={generates ? 'generate' : 'validate'} size={18} />
+                </span>
+                <div className="min-w-0 grow">
+                    <h3 className="font-semibold leading-snug break-words text-gray-900">
+                        <Link to={item.url} className="hover:text-sky-700 hover:underline">{item.title}</Link>
+                    </h3>
+                    <p className="mt-0.5 text-xs text-gray-500">{item.country || item.region}</p>
+                </div>
                 {!preview && (
                     <ActionMenu label={`Manage ${item.title}`}>
                         {close => <>

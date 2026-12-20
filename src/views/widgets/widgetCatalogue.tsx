@@ -1,4 +1,5 @@
 import React from 'react';
+import { topicsFor } from './categories';
 import { EnumWidgetId as Id } from '../../@types/Widget';
 import AustralianCompanyNumberGenerator from '../../components/widgets/AustralianCompanyNumberGenerator';
 import AustralianCompanyNumberValidator from '../../components/widgets/AustralianCompanyNumberValidator';
@@ -29,6 +30,7 @@ type DirectoryEntry = {
     name: string;
     country?: string;
     shared?: boolean;
+    topics?: string[];
     generate?: ReturnType<typeof widget>;
     validate?: ReturnType<typeof widget>;
 };
@@ -112,7 +114,9 @@ export const locations = Object.entries(directory).flatMap(([region, entries]) =
 ]);
 
 export const widgetPairs = new Map<Id, { id: Id; url: string }>();
-for (const { generate, validate } of Object.values(directory).flat()) {
+for (const entry of Object.values(directory).flat()) {
+    const { generate, validate } = entry;
+    entry.topics = topicsFor((generate ?? validate)!.id);
     if (generate && validate) {
         widgetPairs.set(generate.id, validate);
         widgetPairs.set(validate.id, generate);
@@ -130,7 +134,7 @@ function words(text: string) {
 }
 
 export const widgets = Object.entries(directory).flatMap(([region, entries]) =>
-    entries.flatMap(({ name, country, shared, generate, validate }) =>
+    entries.flatMap(({ name, country, shared, topics = [], generate, validate }) =>
         [generate, validate].flatMap(item => {
             if (!item) return [];
             const action = item === generate ? 'generate generator' : 'validate validator checker';
@@ -141,7 +145,7 @@ export const widgets = Object.entries(directory).flatMap(([region, entries]) =>
             const text = [item.title, name, region, regionAliases[region], action, aliases, item.keywords].join(' ');
             // Index both spellings of identifiers such as GTIN-13 and GTIN13.
             const terms = [...words(text), ...words(text.replace(/-/g, ''))];
-            return [{ ...item, region, country, shared, terms, titleWords: title }];
+            return [{ ...item, action: item === generate ? 'generate' : 'validate', region, country, shared, topics, terms, titleWords: title }];
         })
     )
 );

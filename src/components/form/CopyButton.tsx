@@ -30,6 +30,10 @@ export default function CopyButton({ value, label = 'Copy', icon = false }: { va
     }
 
     if (status === 'manual') {
+        if (value.includes('\n')) {
+            return <textarea readOnly value={value} aria-label="Select to copy" className="block w-full rounded border p-2 font-mono text-sm"
+                ref={field => field?.select()} onBlur={() => setStatus('ready')} />;
+        }
         return (
             <input readOnly value={value} aria-label="Select to copy" className="max-w-full w-36 rounded border px-2 py-1 text-sm"
                 ref={input => input?.select()} onBlur={() => setStatus('ready')} />
