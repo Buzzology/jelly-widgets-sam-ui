@@ -84,7 +84,7 @@ export const templates: Template[] = [
 export default function Templates({ onPreview }: { onPreview: (title: string, layout: Layout) => void }) {
     return (
         <section id="dashboard-templates" aria-label="Dashboard templates" className="mb-7">
-            <h2 className="mb-3 font-semibold text-gray-900">Start with a template</h2>
+            <h2 className="mb-3 text-lg font-bold tracking-tight text-slate-900">Start with a template</h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {templates.map(({ title, icon, sections, hint }) => (
                     <button key={title} type="button" className="dashboard-template" aria-label={'Preview ' + title}

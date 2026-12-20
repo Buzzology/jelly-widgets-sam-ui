@@ -81,9 +81,9 @@ export default function ViewDashboard() {
 
     return (
         <LayoutDefault loading={false}>
-            <div className="dashboard-page bg-slate-50 min-h-screen px-4 md:px-6 pt-6 sm:pt-9 pb-12 font-normal text-gray-800">
-                <div className="mx-auto max-w-6xl">
-                    {preview ? <h1 className="mb-5 text-2xl sm:text-3xl font-semibold tracking-tight">Dashboard</h1> : (
+            <div className="dashboard-page min-h-screen pb-12 font-normal text-slate-800">
+                <div className="dashboard-top">
+                    {preview ? <h1 className="dashboard-width">Dashboard</h1> : (
                         <DashboardTools onImport={next => setImported({ title: 'Imported dashboard preview', layout: next })}
                             templates={showTemplates} toggleTemplates={() => setShowTemplates(!showTemplates)}>
                             {items.length > 0 && (
@@ -96,6 +96,8 @@ export default function ViewDashboard() {
                             )}
                         </DashboardTools>
                     )}
+                </div>
+                <div className="dashboard-width">
                     {storageFailed && <p role="status" className="mb-4">Browser storage is unavailable. Changes will last until you reload.</p>}
                     {preview === null && <p role="alert" className="mb-4 text-red-700">Unable to open this dashboard link.</p>}
                     {preview && (
@@ -126,7 +128,7 @@ export default function ViewDashboard() {
                         setEditing(false);
                         pickerButton.current?.focus();
                     }} />}
-                    <div className={`grid md:grid-cols-2 items-start ${visible.compact ? 'dashboard-compact gap-3 xl:grid-cols-3' : 'gap-5'}`}>
+                    <div className={`dashboard-grid md:grid-cols-2 ${visible.compact ? 'dashboard-compact xl:grid-cols-3' : ''}`}>
                         {cards}
                     </div>
                     {drag && (

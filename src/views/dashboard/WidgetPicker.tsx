@@ -4,6 +4,7 @@ import { locations, matchesRegion, searchWidgets, widgets } from '../widgets/wid
 import { categories } from '../widgets/categories';
 import { useDashboard } from './DashboardContext';
 import { sectionName } from './layout';
+import WidgetMeta from './WidgetMeta';
 
 export default function WidgetPicker({ close }: { close: () => void }) {
     const { items, toggle, layout } = useDashboard();
@@ -16,11 +17,11 @@ export default function WidgetPicker({ close }: { close: () => void }) {
         .filter(item => matchesRegion(region, item.region, item) && (!category || item.topics.includes(category)));
 
     return (
-        <section id="widget-picker" aria-label="Add widgets" className="mb-6 rounded-xl border border-gray-200 bg-white shadow-sm"
+        <section id="widget-picker" aria-label="Add widgets" className="mb-6"
             onKeyDown={event => { if (event.key === 'Escape' && items.length) close(); }}>
             <div className="flex flex-wrap items-center gap-2 border-b border-gray-200 p-3 sm:p-4">
                 <div className="flex w-full items-center justify-between gap-2 mb-1">
-                    <h2 className="font-semibold text-gray-900">Browse widgets</h2>
+                    <h2 className="text-lg font-bold tracking-tight text-slate-900">Browse widgets</h2>
                     <span className="text-sm text-gray-500" aria-live="polite">{results.length} {results.length === 1 ? 'result' : 'results'}</span>
                 </div>
                 {layout.sections.length > 1 && (
@@ -33,14 +34,14 @@ export default function WidgetPicker({ close }: { close: () => void }) {
                     </label>
                 )}
                 <input aria-label="Filter widgets" type="search" placeholder="Search by name or keyword" autoComplete="off"
-                    className="min-w-0 w-full sm:w-auto flex-auto rounded-lg border border-gray-300 py-2 px-3"
+                    className="min-w-0 w-full md:w-auto flex-auto rounded-lg border border-slate-300 py-2 px-3"
                     value={query} onChange={event => setQuery(event.target.value)} />
-                <select aria-label="Region" className="min-w-0 rounded-lg border border-gray-300 bg-white py-2 px-3 grow sm:grow-0 text-sm h-10"
+                <select aria-label="Region" className="min-w-0 rounded-lg border border-slate-300 bg-white px-2 flex-1 md:flex-none text-sm h-10"
                     value={region} onChange={event => setRegion(event.target.value)}>
                     <option value="">All regions</option>
                     {locations.map(name => <option key={name}>{name}</option>)}
                 </select>
-                <select aria-label="Category" className="min-w-0 rounded-lg border border-gray-300 bg-white py-2 px-3 grow sm:grow-0 text-sm h-10"
+                <select aria-label="Category" className="min-w-0 rounded-lg border border-slate-300 bg-white px-2 flex-1 md:flex-none text-sm h-10"
                     value={category} onChange={event => setCategory(event.target.value)}>
                     <option value="">All categories</option>
                     {categories.map(name => <option key={name}>{name}</option>)}
@@ -56,9 +57,9 @@ export default function WidgetPicker({ close }: { close: () => void }) {
                                 title={added ? 'Remove from dashboard' : 'Add to dashboard'}
                                 className={`h-full w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-sky-50 focus-visible:bg-sky-50 ${added ? 'bg-sky-50' : ''}`}
                                 onClick={() => toggle(item, destination)}>
-                                <span className="min-w-0 text-sm font-medium break-words">
+                                <span className="min-w-0 text-sm font-semibold break-words">
                                     {item.title}
-                                    <span className="block text-xs font-normal text-gray-500 mt-1">{item.country || item.region} · {item.topics[0]}</span>
+                                    <WidgetMeta item={item} />
                                 </span>
                                 <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-sky-700">
                                     <Icon name={added ? 'check' : 'add'} size={16} /> {added ? 'Added' : 'Add'}

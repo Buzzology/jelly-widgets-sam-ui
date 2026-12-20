@@ -25,7 +25,7 @@ export function SectionEditor({ index, close }: { index?: number; close: () => v
     }
 
     return (
-        <form onSubmit={submit} className="flex flex-wrap items-center gap-3">
+        <form onSubmit={submit} className="flex flex-wrap items-center gap-3 text-base">
             <input type="text" autoFocus aria-label="Section name" placeholder="Section name" autoComplete="off"
                 className="min-w-0 grow rounded-lg border border-gray-300 px-3 py-2"
                 value={name} onChange={e => setName(e.target.value)} />
@@ -59,20 +59,21 @@ export default function SectionHeading({ section, index, preview, highlighted }:
 
     return (
         <div data-drop-section={`section-${index}`}
-            className={`col-span-full mt-2 first:mt-0 rounded-lg ${highlighted ? 'ring-2 ring-sky-500 bg-sky-50' : ''}`}>
+            className={`dashboard-section ${highlighted ? 'ring-2 ring-sky-500 bg-sky-50' : ''}`}>
             {editing && !preview ? <SectionEditor index={index} close={() => setEditing(false)} /> : (
-                <div className="flex items-center gap-3">
-                    <h2 className="min-w-0 text-lg font-semibold tracking-tight text-gray-900">
+                <div className="flex items-center gap-2">
+                    <h2 className="min-w-0 break-words text-slate-900">
                         {preview ? name : (
                             <button type="button" className="flex max-w-full items-center gap-2 py-1 text-left hover:text-sky-700"
                                 aria-expanded={!section.collapsed} onClick={toggle}>
-                                <span className={section.collapsed ? 'text-sky-700' : 'text-sky-700 rotate-90'}><Icon name="next" size={16} /></span>
+                                <span className={`text-slate-500 ${section.collapsed ? '' : 'rotate-90'}`}><Icon name="next" size={18} /></span>
                                 <span className="min-w-0 break-words">{name}</span>
                             </button>
                         )}
                     </h2>
-                    <span className="text-sm text-gray-500">{section.widgets.length}</span>
-                    <div className="grow border-t border-gray-200" />
+                    <span className="ml-1 mr-auto mt-1 shrink-0 text-[13px] tabular-nums text-slate-500">
+                        {section.widgets.length} {section.widgets.length === 1 ? 'widget' : 'widgets'}
+                    </span>
                     {!preview && (
                         <ActionMenu label={`Manage section ${name}`}>
                             {close => <>

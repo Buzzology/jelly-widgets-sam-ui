@@ -36,27 +36,29 @@ export default function DashboardTools({ onImport, templates, toggleTemplates, c
     }
 
     return (
-        <div className="mb-6">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-4">
-                <div className="mr-auto">
-                    <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900">Dashboard</h1>
-                    <p className="mt-1 text-sm text-gray-500">
+        <div className="dashboard-width">
+            <div className="dashboard-toolbar">
+                <div className="mr-auto min-w-0">
+                    <h1>Dashboard</h1>
+                    <p className="mt-1 text-xs sm:text-sm text-slate-600">
                         {items.length ? items.length + (items.length === 1 ? ' widget' : ' widgets') : 'Choose the widgets you use most.'}
                         {hasSections(layout) && <> · {layout.sections.length} {layout.sections.length === 1 ? 'section' : 'sections'}</>}
                     </p>
                 </div>
-                <div className="dashboard-tools order-last flex w-full lg:order-none lg:w-auto items-center gap-2">
-                    {items.length > 0 && <button type="button" className="dashboard-secondary" aria-expanded={templates}
-                        onClick={toggleTemplates}><Icon name="grid" size={16} /> Templates</button>}
-                    <label className="dashboard-density flex items-center gap-2 cursor-pointer text-sm font-medium text-gray-700">
+                <div className="dashboard-tools">
+                    <label className="dashboard-density">
                         <input type="checkbox" className="compact-switch" checked={layout.compact}
                             onChange={e => save({ ...layout, compact: e.target.checked })} />
                         Compact
                     </label>
-                    <button type="button" className="dashboard-secondary" aria-label="+ Add section"
+                    {items.length > 0 && <button type="button" className="dashboard-tool" aria-expanded={templates}
+                        onClick={toggleTemplates}><Icon name="grid" size={16} /> Templates</button>}
+                    <button type="button" className="dashboard-tool" aria-label="+ Add section"
                         onClick={() => setAdding(true)}><Icon name="section" /> Add section</button>
+                </div>
+                <div className="dashboard-actions">
                     <input type="file" hidden ref={input} accept=".json,application/json" aria-label="Dashboard file" onChange={importFile} />
-                    <ActionMenu label="Share and import" trigger={<><Icon name="share" /> Share</>}>
+                    <ActionMenu label="Share and import" trigger={<><Icon name="share" /><span className="hidden sm:inline">Share</span></>}>
                         {close => <>
                             {canShare && <>
                                 <CopyButton key={link} label="Copy link" value={link} />
@@ -70,8 +72,8 @@ export default function DashboardTools({ onImport, templates, toggleTemplates, c
                             </button>
                         </>}
                     </ActionMenu>
+                    {children}
                 </div>
-                {children}
             </div>
             {error && <p role="alert" className="mt-2 text-sm text-red-700">{error}</p>}
             {adding && <div className="mt-4 rounded-xl border border-gray-200 bg-white p-4"><SectionEditor close={() => setAdding(false)} /></div>}

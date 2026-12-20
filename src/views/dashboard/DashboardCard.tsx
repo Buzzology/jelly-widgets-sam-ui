@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Icon from '../../components/Icon';
 import { Widget } from '../widgets/widgetCatalogue';
 import ActionMenu from './ActionMenu';
+import WidgetMeta from './WidgetMeta';
 import { useDashboard } from './DashboardContext';
 import { moveWidget, sectionName } from './layout';
 
@@ -19,28 +20,24 @@ type CardProps = {
 export default function DashboardCard({ item, section, preview, handle, highlight, collapsed, inactive }: CardProps) {
     const { items, layout, move, save, toggle } = useDashboard();
     const index = items.indexOf(item);
-    const generates = item.action === 'generate';
     const draggable = !preview && (items.length > 1 || layout.sections.length > 1);
 
     return (
         <article hidden={collapsed || inactive} data-inactive={inactive || undefined} data-widget-id={item.id} aria-label={item.title}
-            className={`dashboard-card min-w-0 rounded-xl border border-gray-200 bg-white shadow-sm ${highlight}`}>
+            data-action={item.action} className={`dashboard-card ${highlight}`}>
             <div className="dashboard-card-header">
+                <div className="min-w-0 grow">
+                    <h3 className="break-words">
+                        <Link to={item.url} className="hover:text-sky-700 hover:underline">{item.title}</Link>
+                    </h3>
+                    <WidgetMeta item={item} />
+                </div>
                 {draggable && (
                     <div {...handle} aria-hidden="true" title="Drag to rearrange"
-                        className="touch-none shrink-0 cursor-grab active:cursor-grabbing select-none py-2 px-1 text-gray-400 hover:text-sky-700">
+                        className="dashboard-control touch-none cursor-grab active:cursor-grabbing select-none text-slate-400">
                         <Icon name="drag" size={21} />
                     </div>
                 )}
-                <span className={generates ? 'dashboard-symbol' : 'dashboard-symbol dashboard-validate'}>
-                    <Icon name={generates ? 'generate' : 'validate'} size={18} />
-                </span>
-                <div className="min-w-0 grow">
-                    <h3 className="font-semibold leading-snug break-words text-gray-900">
-                        <Link to={item.url} className="hover:text-sky-700 hover:underline">{item.title}</Link>
-                    </h3>
-                    <p className="mt-0.5 text-xs text-gray-500">{item.country || item.region}</p>
-                </div>
                 {!preview && (
                     <ActionMenu label={`Manage ${item.title}`}>
                         {close => <>

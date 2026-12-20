@@ -1,10 +1,84 @@
+/* Latin weight axis from @fontsource-variable/inter 5.2.5. See public/fonts/inter/LICENSE. */
+@font-face {
+    font-family: "Inter";
+    src: url("./inter-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
 .dashboard-page {
-    --dashboard-edge: #dce5ed;
+    --dashboard-edge: #dce4ed;
+    background: #f2f5f9;
+    font-family: "Inter", system-ui, sans-serif;
+    letter-spacing: -.01em;
+}
+
+.dashboard-width {
+    @apply mx-auto max-w-6xl;
+    width: calc(100% - 3rem);
+}
+
+.dashboard-top {
+    @apply bg-white border-b border-slate-200 mb-5 py-6;
+}
+
+.dashboard-top h1 {
+    @apply text-3xl font-bold text-slate-900;
+    letter-spacing: -0.035em;
+}
+
+.dashboard-toolbar, .dashboard-actions, .dashboard-tools {
+    @apply flex items-center gap-2;
+}
+
+.dashboard-tool, .dashboard-density {
+    @apply inline-flex items-center justify-center gap-2 text-sm font-semibold text-slate-600;
+}
+
+.dashboard-tool {
+    @apply rounded-lg px-2.5 h-10 hover:bg-slate-100 hover:text-slate-900;
+}
+
+.dashboard-tool[aria-expanded="true"] {
+    @apply text-sky-800 bg-sky-50;
+}
+
+.dashboard-density {
+    @apply cursor-pointer border-r border-slate-200 pr-5 mr-1 py-0.5;
+}
+
+.dashboard-actions .dashboard-primary {
+    @apply shadow-sm;
+}
+
+.dashboard-grid {
+    @apply grid items-start gap-5;
+}
+
+.dashboard-section {
+    @apply col-span-full mt-2 first:mt-0 -mb-2 rounded-lg text-xl;
+}
+
+.dashboard-section h2, .dashboard-section h2 button {
+    font-weight: 650;
+    letter-spacing: -.02em;
+}
+
+.dashboard-compact {
+    @apply gap-3;
+}
+
+.dashboard-compact .dashboard-section {
+    @apply text-lg -mb-1;
+}
+
+.dashboard-card, #widget-picker, .dashboard-template, .dashboard-preview {
+    @apply rounded-2xl bg-white border shadow-sm;
+    border-color: var(--dashboard-edge);
 }
 
 .dashboard-template, .dashboard-preview {
-    @apply flex items-center gap-3 rounded-xl bg-white border p-4 text-left shadow-sm;
-    border-color: var(--dashboard-edge);
+    @apply flex items-center gap-3 p-4 text-left;
 }
 
 .dashboard-template {
@@ -19,7 +93,7 @@
     @apply grid place-items-center shrink-0 h-9 w-9 text-sky-700 bg-sky-50 rounded-lg;
 }
 
-.dashboard-validate, .dashboard-template:nth-child(2) .dashboard-symbol {
+.dashboard-template:nth-child(2) .dashboard-symbol {
     @apply bg-teal-50 text-teal-700;
 }
 
@@ -31,20 +105,9 @@
     @apply bg-amber-50 text-amber-700;
 }
 
-.dashboard-tools {
-    @apply flex-wrap;
-}
-
-.dashboard-density {
-    @apply order-first pr-3 mr-auto lg:mr-1;
-}
-
-.dashboard-tools .dashboard-secondary[aria-expanded="true"] {
-    @apply border-sky-300 text-sky-800 bg-sky-50;
-}
-
 .dashboard-card {
-    border-color: var(--dashboard-edge);
+    --inset: 1.375rem;
+    @apply min-w-0;
 }
 
 .dashboard-card:focus-within {
@@ -52,32 +115,125 @@
 }
 
 .dashboard-card-header {
-    @apply flex items-center gap-3 rounded-t-xl border-b border-gray-100 px-4 py-3;
+    @apply flex items-start;
+    padding: 1.125rem calc(var(--inset) - .5rem) 0 var(--inset);
 }
 
-.dashboard-card-header [title="Drag to rearrange"] {
-    @apply -mx-2;
+.dashboard-card-header h3 {
+    @apply text-lg leading-snug text-slate-900;
+    font-weight: 630;
+    letter-spacing: -.02em;
 }
 
-.dashboard-compact .dashboard-card-header {
-    @apply gap-2 px-3;
+.widget-meta {
+    @apply mt-1 flex flex-wrap items-center gap-x-2 text-xs font-normal text-slate-600;
+}
+
+@media (min-width: 640px) {
+    .dashboard-card .widget-meta {
+        font-size: .8125rem;
+        line-height: 1.125rem;
+    }
+}
+
+.widget-meta img {
+    @apply rounded-sm ring-1 ring-black/5;
+}
+
+.widget-meta > span + span::before {
+    content: '·';
+    @apply mr-2;
 }
 
 .dashboard-card .widget-wrapper {
-    @apply p-5 border-0 shadow-none;
+    @apply border-0 shadow-none bg-transparent;
+    padding: 1.125rem var(--inset) .875rem;
+}
+
+.dashboard-card .widget-wrapper label {
+    @apply text-slate-700 text-sm;
+}
+
+.dashboard-card .widget-entry {
+    @apply gap-2.5;
+}
+
+.dashboard-card .widget-wrapper input[readonly] {
+    @apply bg-slate-50 font-mono text-slate-900;
+}
+
+.dashboard-card input::placeholder {
+    @apply text-slate-500;
+    font-family: "Inter", system-ui, sans-serif;
+}
+
+.dashboard-card [data-execute], .dashboard-card .widget-actions select {
+    min-width: 8.625rem;
+}
+
+.dashboard-card [data-execute] {
+    @apply inline-flex items-center justify-center gap-2 shadow-sm transition-colors;
+}
+
+.dashboard-card .widget-run-icon {
+    @apply inline-flex;
+}
+
+.dashboard-card[data-action="validate"] [data-execute] {
+    @apply bg-teal-700 hover:bg-teal-800;
+}
+
+.dashboard-card .widget-actions:not(:empty) {
+    @apply gap-x-2 gap-y-1 mt-2.5;
+    min-height: 2.1875rem;
+}
+
+.dashboard-card .widget-actions select {
+    @apply font-medium text-slate-600 cursor-pointer bg-transparent hover:text-slate-900 hover:bg-slate-100;
+    field-sizing: content;
+}
+
+.dashboard-card .widget-info {
+    @apply border-slate-200 pb-1;
+}
+
+.dashboard-compact .dashboard-card {
+    --inset: 1rem;
+    @apply rounded-xl;
+}
+
+.dashboard-compact .dashboard-card-header {
+    @apply pt-3;
+}
+
+.dashboard-compact .dashboard-card-header h3 {
+    @apply text-base leading-tight;
 }
 
 .dashboard-compact .widget-wrapper {
-    @apply p-3;
+    @apply pt-3 pb-2.5;
 }
 
 .dashboard-compact .widget-actions:not(:empty) {
-    margin-top: 0.375rem;
+    @apply mt-1.5;
 }
 
-.dashboard-compact .dashboard-card > div:first-child {
-    padding-top: 0.25rem;
-    padding-bottom: 0.25rem;
+@container (max-width: 375px) {
+    .dashboard-card [data-execute], .dashboard-card .widget-actions select {
+        min-width: 7.5625rem;
+    }
+
+    .dashboard-card [data-execute] {
+        @apply px-3 gap-1.5;
+    }
+
+    .dashboard-card .widget-actions > button, .dashboard-card .widget-actions select {
+        font-size: .8125rem;
+    }
+
+    .dashboard-card .widget-actions select {
+        @apply px-1;
+    }
 }
 
 .dashboard-primary, .dashboard-secondary {
@@ -97,7 +253,7 @@
 }
 
 .dashboard-control {
-    @apply grid place-items-center h-9 w-9 rounded-lg text-gray-500 hover:bg-sky-50 hover:text-sky-700;
+    @apply grid shrink-0 place-items-center h-9 w-9 rounded-lg text-slate-500 hover:bg-sky-50 hover:text-sky-700;
 }
 
 .dashboard-control[aria-expanded="true"] {
@@ -113,7 +269,7 @@
 }
 
 .compact-switch {
-    @apply appearance-none cursor-pointer h-5 w-9 p-0.5 bg-gray-300 rounded-full checked:bg-sky-700;
+    @apply appearance-none cursor-pointer h-5 w-9 p-0.5 bg-slate-300 rounded-full checked:bg-sky-700;
 }
 
 .compact-switch::before {
@@ -125,30 +281,81 @@
     transform: translateX(1rem);
 }
 
-@media (max-width: 540px) {
+@media (max-width: 959px) {
+    .dashboard-toolbar {
+        @apply flex-wrap gap-y-3;
+    }
+
     .dashboard-tools {
-        @apply justify-between;
+        @apply order-last w-full pt-2 border-t border-slate-100;
     }
 
     .dashboard-density {
-        @apply w-full mb-1;
+        @apply order-last ml-auto mr-0 border-0 pr-0;
+    }
+
+    .dashboard-tool {
+        @apply h-9 px-1;
+    }
+
+    .dashboard-top {
+        @apply pt-4 pb-2;
+    }
+}
+
+@media (max-width: 639px) {
+    .dashboard-actions {
+        @apply flex-row-reverse;
+    }
+
+    .dashboard-width {
+        width: calc(100% - 2rem);
+    }
+
+    .dashboard-top {
+        @apply mb-3;
+    }
+
+    .dashboard-top h1 {
+        @apply text-2xl;
+    }
+
+    .dashboard-grid {
+        @apply gap-3;
+    }
+
+    .dashboard-section {
+        @apply text-lg -mb-1;
+    }
+
+    .dashboard-card {
+        --inset: 1rem;
+    }
+
+    .dashboard-card-header {
+        @apply pt-4;
+    }
+
+    .dashboard-card-header h3 {
+        @apply text-base;
+    }
+
+    .dashboard-card .widget-wrapper {
+        @apply pt-3.5 pb-3;
     }
 
     .dashboard-template {
         @apply py-3;
     }
 
-    .dashboard-page .dashboard-card-header {
-        @apply gap-2 px-3;
-    }
-
-    .dashboard-tools .dashboard-secondary svg {
-        display: none;
+    .dashboard-tool, .dashboard-density {
+        @apply gap-1.5;
+        font-size: .8125rem;
     }
 }
 
-@media (max-width: 360px) {
-    .dashboard-secondary svg {
+@media (max-width: 374px) {
+    .dashboard-tool svg, .dashboard-actions .dashboard-primary svg {
         display: none;
     }
 }

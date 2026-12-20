@@ -102,6 +102,23 @@ test('the picker filters by region and name and saves only the ordered IDs acros
     expect(global.fetch).not.toHaveBeenCalled();
 });
 
+test('dashboard cards keep the widget link and location separate from the run action', () => {
+    localStorage.setItem(key, JSON.stringify(['3', '52']));
+    open();
+    for (const [title, region, topic, action] of [
+        ['TFN generator', 'Australia', 'Business & tax', 'Generate'],
+        ['Fiji phone number validator', 'Fiji', 'Contact & address', 'Validate'],
+    ]) {
+        const card = within(screen.getByRole('article', { name: title }));
+        expect(card.getByRole('link', { name: title })).toHaveAttribute('href', widgets.find(item => item.title === title).url);
+        expect(card.getByText(region)).toBeVisible();
+        expect(card.getByText(topic)).toBeVisible();
+        expect(card.getByRole('button', { name: action })).toBeEnabled();
+        expect(card.getByRole('button', { name: 'Manage ' + title })).toBeEnabled();
+    }
+    expect(global.fetch).not.toHaveBeenCalled();
+});
+
 test('stale and duplicate IDs are ignored and only the clicked widget runs', async () => {
     localStorage.setItem(key, JSON.stringify(['7', 'unknown', '7', null, '8']));
     open();

@@ -3,7 +3,7 @@ import { useWidgetTarget, WidgetSwitch } from './WidgetTransfer';
 import { EnumWidgetId } from '../../@types/Widget';
 import { IGenericExecuteBatchRequestItemPayload, WidgetExecuteBatchResponseItem } from '../../@types/WidgetExecuteBatch';
 import { recordType } from './RecordPositions';
-import WidgetField from './WidgetField';
+import WidgetField, { WidgetActionLabel } from './WidgetField';
 import { useWidgetExecutor } from '../widgetExecutions/Hooks';
 import WidgetWrapper from './WidgetWrapper';
 
@@ -82,9 +82,9 @@ export default function WidgetValidator({
                             )}
                         </label>
                     ))}
-                    <button type="button" onClick={validate} disabled={Loading} aria-busy={Loading}
+                    <button type="button" data-execute onClick={validate} disabled={Loading} aria-busy={Loading}
                         className="rounded-lg bg-sky-700 px-4 h-11 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-60">
-                        Validate
+                        <WidgetActionLabel action="Validate" />
                     </button>
                 </> : (
                     <WidgetField id={formId + '-input'} label={labelText} value={currentInputValue}

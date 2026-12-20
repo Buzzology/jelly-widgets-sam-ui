@@ -1,4 +1,5 @@
 import React from 'react';
+import Icon from '../Icon';
 import RecordPositions, { recordType } from './RecordPositions';
 import CopyButton from '../form/CopyButton';
 
@@ -12,10 +13,17 @@ type FieldProps = {
     onRun: () => void;
 };
 
+export function WidgetActionLabel({ action }: { action: 'Generate' | 'Validate' }) {
+    return (
+        <>
+            <span className="widget-run-icon hidden"><Icon name={action === 'Generate' ? 'shuffle' : 'verify'} /></span>
+            {action}
+        </>
+    );
+}
+
 export default function WidgetField({ id, label, value, loading, onChange, onRun, record }: FieldProps) {
     const output = !onChange;
-    const action = output ? 'Generate' : 'Validate';
-
     return (
         <div>
             <label htmlFor={id} className="block mb-1.5 text-sm text-gray-700">{label}</label>
@@ -44,7 +52,7 @@ export default function WidgetField({ id, label, value, loading, onChange, onRun
                 {record && value && <RecordPositions format={record} value={value} />}
                 <button type="button" data-execute onClick={onRun} disabled={loading} aria-busy={loading}
                     className="inline-flex h-11 min-w-[5.5rem] shrink-0 items-center justify-center rounded-lg bg-sky-700 px-3 sm:px-4 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-60">
-                    {action}
+                    <WidgetActionLabel action={output ? 'Generate' : 'Validate'} />
                 </button>
             </div>
         </div>
