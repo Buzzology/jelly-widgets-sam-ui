@@ -1,0 +1,12 @@
+{
+    "extends": "../tsconfig.json",
+    "compilerOptions": {
+        "module": "commonjs",
+        "target": "es2019",
+        "rootDir": "..",
+        "outDir": "../node_modules/.cache/sitemap",
+        "noEmit": false,
+        "noEmitOnError": true
+    },
+    "include": ["generate-sitemap.ts"]
+}
